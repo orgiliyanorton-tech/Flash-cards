@@ -2,7 +2,7 @@ const CACHE_VERSION = 'flashcards-pwa-v1';
 const RUNTIME_CACHE = 'flashcards-runtime-v1';
 
 const APP_SHELL_ASSETS = [
-  './flashcards.html',
+  './index.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -61,7 +61,7 @@ self.addEventListener('fetch', (event) => {
         .catch(async () => {
           const cached = await caches.match(req, { ignoreSearch: true });
           if (cached) return cached;
-          return caches.match('./flashcards.html', { ignoreSearch: true });
+          return caches.match('./index.html', { ignoreSearch: true });
         })
     );
     return;
