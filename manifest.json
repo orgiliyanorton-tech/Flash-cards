@@ -1,0 +1,64 @@
+{
+  "id": "./flashcards.html",
+  "name": "فلش‌کارت هوشمند",
+  "short_name": "فلش‌کارت",
+  "description": "مرور هوشمند فلش‌کارت با تفکیک تاریخ شمسی، ذخیره محلی و پشتیبانی آفلاین",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./flashcards.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f7fb",
+  "theme_color": "#6366f1",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "کارت جدید",
+      "short_name": "کارت جدید",
+      "description": "افزودن سریع یک فلش‌کارت جدید",
+      "url": "./flashcards.html?action=new",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "شروع مرور",
+      "short_name": "مرور",
+      "description": "ورود مستقیم به حالت مرور هوشمند",
+      "url": "./flashcards.html?action=study",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4962 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#f6f7fb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="فلش‌کارت" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%23fff'%3E%D9%81%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('flashcards_studio_v1');
+        var theme = raw ? (JSON.parse(raw).settings || {}).theme : null;
+        if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', '#090d16');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>فلش‌کارت | مرور هوشمند با تفکیک تاریخ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.11);
+      --accent-text: #4f46e5;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.13);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --sidebar-w: 280px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-text: #a5b4fc;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'IRANSansX', 'IRANSansXFaNum', 'IRANSansX FaNum', 'IRANSansXV', 'IRANSansXVF', 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* App Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .study-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.45);
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    .study-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(99, 102, 241, 0.55);
+    }
+
+    .study-cta:active {
+      transform: translateY(0);
+    }
+
+    .study-cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 2px;
+    }
+
+    .icon-btn-xs {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .icon-btn-xs:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .sidebar-add-group-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .sidebar-add-group-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+      text-align: right;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-count {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .group-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .group-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .group-row .nav-item {
+      flex: 1;
+    }
+
+    .group-actions {
+      display: flex;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .group-row:hover .group-actions,
+    .group-row:focus-within .group-actions {
+      opacity: 1;
+    }
+
+    .stats-card {
+      margin-top: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .stats-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.4s ease;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 90px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      place-items: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 40px 0 68px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-kbd {
+      position: absolute;
+      left: 10px;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: none;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Sub-toolbar (Filters & View Toggle) */
+    .subbar {
+      padding: 14px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 96%, var(--surface));
+    }
+
+    .filter-pills {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .pill-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 6px;
+      height: 19px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill.active .pill-count {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--accent-text);
+    }
+
+    .pill-add-group {
+      border-style: dashed;
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: transparent;
+    }
+
+    .pill-add-group:hover {
+      background: var(--accent-soft);
+      border-style: solid;
+      color: var(--accent-text);
+    }
+
+    .subbar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-picker-inline,
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 11px center;
+      background-size: 14px 14px;
+      cursor: pointer;
+    }
+
+    .date-picker-inline option,
+    .select option {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    [data-theme="dark"] .date-picker-inline,
+    [data-theme="dark"] .select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    .date-picker-inline {
+      height: 34px;
+      padding: 0 12px 0 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-width: 195px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .date-picker-inline:hover {
+      border-color: var(--border-strong);
+    }
+
+    .date-picker-inline:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .segmented button.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Content Container */
+    .content {
+      padding: 24px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    #cardsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Save Indicator */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .text-action-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .text-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .text-action-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Date Section (Timeline View) */
+    .date-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+      padding: 2px 2px 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .date-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-rel-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .date-count-pill {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .date-study-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .date-study-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Cards Grid & Masonry */
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cards-grid.masonry-active {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .masonry-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Flashcard Item */
+    .card-item {
+      width: 100%;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-item.revealed {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: color-mix(in srgb, var(--surface) 96%, var(--accent));
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-item.just-saved {
+      animation: savedCardPulse 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes savedCardPulse {
+      0% {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md);
+      }
+      100% {
+        border-color: var(--border);
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-group-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .card-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .card-action-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .card-action-btn.delete:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-side-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .card-front-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+      word-break: break-word;
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
+      text-align: right;
+    }
+
+    .card-back-box {
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-back-text {
+      word-break: break-word;
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
+      text-align: right;
+    }
+
+    .card-item.revealed .card-back-box {
+      display: flex;
+      animation: revealSlide 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-hint-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-item.revealed .card-hint-preview {
+      display: none;
+    }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      padding: 8px 10px;
+      border-radius: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.6;
+    }
+
+    .note-icon {
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .note-text {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      unicode-bidi: plaintext;
+      text-align: right;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .tag.clickable {
+      cursor: pointer;
+    }
+
+    .tag.clickable:hover {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .card-due-dot {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .mastery-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .m-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .m-dot.filled {
+      background: var(--success);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .empty-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .empty-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 380px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 160;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: min(92vh, calc(100dvh - 24px));
+    }
+
+    .modal > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .kbd-hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .label-action-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 8px;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition);
+    }
+
+    .label-action-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .bidi-auto {
+      unicode-bidi: plaintext;
+      text-align: start;
+    }
+
+    .select {
+      height: 41px;
+      padding: 0 12px 0 36px;
+    }
+
+    .select-with-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .select-with-action .select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inline-add-btn {
+      height: 41px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .inline-add-btn:hover,
+    .inline-add-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-style: solid;
+    }
+
+    .inline-group-creator {
+      margin-top: 6px;
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .inline-group-creator.open {
+      display: flex;
+    }
+
+    .inline-group-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Custom Jalali Date Picker */
+    .jalali-date-trigger {
+      width: 100%;
+      height: 41px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: right;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .jalali-date-trigger:hover {
+      border-color: var(--border-strong);
+    }
+
+    .jalali-date-trigger:focus,
+    .jalali-date-trigger.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .jalali-date-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .jalali-date-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quick-date-chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .quick-date-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .quick-date-chip:hover,
+    .quick-date-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .jalali-calendar-popover {
+      position: fixed;
+      z-index: 195;
+      width: 284px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .jalali-calendar-popover.open {
+      display: flex;
+      animation: fadeIn 0.14s ease;
+    }
+
+    .jcal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .jcal-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .jcal-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .jcal-nav-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .jcal-weekdays,
+    .jcal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .jcal-weekday {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+
+    .jcal-day {
+      height: 32px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .jcal-day:hover:not(:disabled) {
+      background: var(--surface-2);
+    }
+
+    .jcal-day.today {
+      border: 1px solid var(--accent);
+      color: var(--accent-text);
+    }
+
+    .jcal-day.selected {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .jcal-day:disabled {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .jcal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    /* Tag Suggestions & Active Chips */
+    .tag-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tag-suggestions:empty {
+      display: none;
+    }
+
+    .tag-chip-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition);
+    }
+
+    .tag-chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .tag-chip-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Edit Mode Mastery & Spaced-Repetition Box */
+    .edit-progress-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .edit-progress-box.visible {
+      display: flex;
+    }
+
+    .mastery-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      height: 41px;
+    }
+
+    .mastery-level-btn {
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .mastery-level-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .mastery-level-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .textarea {
+      min-height: 70px;
+      max-height: 220px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .textarea-compact {
+      min-height: 42px;
+      max-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 99px;
+      border: 2px solid transparent;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .swatch.selected {
+      transform: scale(1.12);
+      border-color: var(--text);
+    }
+
+    /* Study Mode Overlay */
+    .study-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+
+    .study-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .study-topbar {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .study-progress-wrap {
+      flex: 1;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .study-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .study-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .flip-scene {
+      width: 100%;
+      max-width: 620px;
+      height: 360px;
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+    }
+
+    .flip-face-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .flip-face-content {
+      margin: auto 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: break-word;
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
+    }
+
+    .flip-face.back .flip-face-content {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .flip-face-note {
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      text-align: start;
+      line-height: 1.65;
+    }
+
+    .flip-face-foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .study-controls {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .rate-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .rate-btn:hover { transform: translateY(-2px); }
+    .rate-btn small { font-size: 11px; font-weight: 500; opacity: 0.85; }
+
+    .rate-hard { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+    .rate-good { background: var(--warning-soft); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 25%, transparent); }
+    .rate-easy { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 25%, transparent); }
+
+    .study-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .study-done-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Mobile Bottom Bar & Drawer */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .bottom-nav-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 12px;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      z-index: 45;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 230;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideUp 0.22s ease;
+    }
+
+    .toast-action {
+      color: #a5b4fc;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes revealSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-secondary.active-toggle {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* PWA Install UI & Developer Credit */
+    .sidebar-install-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+      color: var(--accent-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .sidebar-install-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .is-installed {
+      display: none !important;
+    }
+
+    .sidebar-credit {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.5;
+    }
+
+    .sidebar-credit strong {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .app-footer {
+      margin-top: auto;
+      padding: 18px 24px 12px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .app-footer strong {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .footer-sep {
+      opacity: 0.45;
+    }
+
+    .footer-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .footer-ig-link:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .install-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .install-notice {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--warning-soft);
+      border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .install-ready-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (hover: none), (max-width: 960px) {
+      .group-actions {
+        opacity: 1;
+      }
+    }
+
+    @media (min-width: 961px) {
+      .drawer-backdrop {
+        display: none !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: min(var(--sidebar-w), 86vw);
+        height: 100dvh;
+        padding-top: calc(20px + env(safe-area-inset-top));
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 50;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-menu-btn {
+        display: grid;
+      }
+
+      .topbar {
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .search-box {
+        min-width: 0;
+      }
+
+      .subbar {
+        padding: 12px 14px 12px;
+        gap: 10px;
+      }
+
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .content {
+        padding: 18px 14px 24px;
+      }
+
+      #cardsContainer {
+        gap: 24px;
+      }
+
+      .desktop-add-btn {
+        display: none;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+
+      .search-input {
+        padding-left: 36px;
+      }
+
+      .flip-scene {
+        height: 310px;
+      }
+
+      .flip-face-content {
+        font-size: 19px;
+      }
+
+      .toast-wrap {
+        bottom: calc(80px + env(safe-area-inset-bottom));
+        left: 14px;
+        right: 14px;
+      }
+
+      .card-action-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+        gap: 7px;
+      }
+      .topbar-actions {
+        gap: 6px;
+      }
+      .topbar .btn-icon,
+      .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+      }
+      .search-input {
+        height: 38px;
+        font-size: 13px;
+        padding: 0 36px 0 34px;
+      }
+      .search-icon {
+        right: 11px;
+      }
+      .subbar {
+        padding: 10px 12px 12px;
+        gap: 10px;
+      }
+      .subbar-controls {
+        width: 100%;
+        gap: 8px;
+      }
+      .subbar-meta {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px 10px;
+        font-size: 12px;
+      }
+      .subbar-right {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .subbar-right .date-picker-inline {
+        max-width: none;
+        width: 100%;
+        min-width: 0;
+        height: 36px;
+        font-size: 12px;
+      }
+      .subbar-right .segmented {
+        grid-column: 1 / -1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .subbar-right .segmented button {
+        width: 100%;
+        height: 30px;
+      }
+      .content {
+        padding: 16px 12px 20px;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid.masonry-active {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cards-grid.masonry-active .masonry-col {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+      .modal-body {
+        padding: 14px 16px;
+      }
+      .modal-header,
+      .modal-footer {
+        padding: 12px 16px;
+      }
+      .modal-footer .btn {
+        height: 38px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .study-topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .study-topbar .btn:not(.btn-icon) {
+        padding: 0 10px;
+        height: 36px;
+        font-size: 12.5px;
+      }
+      .study-topbar .btn-icon {
+        width: 36px;
+        height: 36px;
+      }
+      .study-stage {
+        padding: 14px 12px;
+        gap: 14px;
+      }
+      .flip-face {
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+      .rating-grid {
+        gap: 7px;
+      }
+      .rate-btn {
+        padding: 10px 6px;
+        font-size: 12.5px;
+      }
+      .jalali-calendar-popover {
+        max-width: calc(100vw - 16px);
+      }
+      .app-footer {
+        padding: 16px 12px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-logo">ف</div>
+          <div>
+            <div class="brand-title">فلش‌کارت هوشمند</div>
+            <div class="brand-sub">ذخیره محلی • تفکیک تاریخ</div>
+          </div>
+        </div>
+        <button class="icon-btn-xs" id="closeSidebarBtn" title="بستن منو" style="display:none;">✕</button>
+      </div>
+
+      <button class="study-cta" id="startStudyBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        شروع مرور (<span id="studyBtnCount">0</span> کارت)
+      </button>
+
+      <!-- Date Filters -->
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>بازه زمانی</span>
+        </div>
+        <div id="dateNavList"></div>
+      </div>
+
+      <!-- Groups -->
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>گروه‌ها</span>
+          <button class="sidebar-add-group-btn" id="addGroupBtn" title="ایجاد گروه جدید">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            گروه جدید
+          </button>
+        </div>
+        <div id="groupNavList"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-card">
+        <div class="stats-row">
+          <span style="color: var(--text-muted);">کل کارت‌ها</span>
+          <span class="stats-val" id="statTotal">۰</span>
+        </div>
+        <div class="stats-row">
+          <span style="color: var(--text-muted);">نیازمند مرور</span>
+          <span class="stats-val" id="statDue">۰</span>
+        </div>
+        <div class="stats-row">
+          <span style="color: var(--text-muted);">میانگین تسلط</span>
+          <span class="stats-val" id="statMastery">۰٪</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="statProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button class="sidebar-install-btn" id="sidebarInstallBtn" title="نصب اپلیکیشن روی گوشی یا دسکتاپ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line><polyline points="9 10 12 13 15 10"></polyline><line x1="12" y1="7" x2="12" y2="13"></line></svg>
+        نصب روی گوشی (اپلیکیشن)
+      </button>
+
+ 
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="openSidebarBtn" aria-label="منو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" class="search-input" id="searchInput" placeholder="جستجو در رو، پشت، یادداشت یا تگ کارت‌ها..." />
+          <span class="search-kbd" id="searchKbd">/</span>
+          <button class="search-clear" id="searchClearBtn" title="پاک کردن جستجو">✕</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-icon" id="installAppBtn" title="نصب اپلیکیشن روی گوشی" aria-label="نصب اپلیکیشن روی گوشی">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line><polyline points="9 10 12 13 15 10"></polyline><line x1="12" y1="7" x2="12" y2="13"></line></svg>
+          </button>
+
+          <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="تغییر تم روشن/تاریک">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <button class="btn btn-secondary btn-icon" id="backupBtn" title="پشتیبان‌گیری و مدیریت داده">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+
+          <button class="btn btn-primary desktop-add-btn" id="addCardBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            کارت جدید
+          </button>
+        </div>
+      </header>
+
+      <!-- Subbar: Quick Group Pills & Controls -->
+      <div class="subbar">
+        <div class="filter-pills" id="quickGroupPills"></div>
+
+        <div class="subbar-controls">
+          <div class="subbar-meta">
+            <span id="resultsSummary">در حال بارگذاری...</span>
+            <button class="text-action-btn" id="clearFiltersStripBtn" style="display:none;">پاک کردن فیلترها</button>
+            <button class="text-action-btn" id="toggleRevealAllBtn">نمایش همه پاسخ‌ها</button>
+            <span class="save-badge" id="saveBadge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              ذخیره خودکار فعال
+            </span>
+          </div>
+
+          <div class="subbar-right">
+            <select class="date-picker-inline" id="exactDateSelect" title="فیلتر بر اساس تاریخ دقیق">
+              <option value="">همه تاریخ‌ها (دقیق)</option>
+            </select>
+
+            <select class="date-picker-inline" id="sortSelect" title="مرتب‌سازی کارت‌ها">
+              <option value="newest">جدیدترین</option>
+              <option value="oldest">قدیمی‌ترین</option>
+              <option value="due">اولویت مرور</option>
+              <option value="mastery_asc">کمترین تسلط</option>
+            </select>
+
+            <div class="segmented" title="نحوه نمایش">
+              <button id="viewTimelineBtn" class="active">تفکیک تاریخ</button>
+              <button id="viewGridBtn">شبکه‌ای</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Feed -->
+      <section class="content">
+        <div id="cardsContainer"></div>
+      </section>
+
+      <!-- Developer Credit Footer -->
+      <footer class="app-footer">
+        <span>برنامه‌نویسی شده توسط <strong>احسان ابافت</strong></span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a class="footer-ig-link" href="https://instagram.com/aldehyde_fragrance" target="_blank" rel="noopener noreferrer" dir="ltr">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          @aldehyde_fragrance
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-bar">
+    <button class="bottom-nav-btn" id="mobileStudyBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>مرور</span>
+    </button>
+    <button class="bottom-nav-btn primary" id="mobileAddBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>کارت جدید</span>
+    </button>
+    <button class="bottom-nav-btn" id="mobileGroupsBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+      <span>گروه‌ها</span>
+    </button>
+  </nav>
+
+  <!-- Card Add/Edit Modal -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title" id="cardModalTitle">افزودن کارت جدید</div>
+          <span class="kbd-hint" title="ذخیره سریع با صفحه‌کلید">Ctrl + Enter</span>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="label-action-btn" id="duplicateCardInModalBtn" style="display:none;" title="ساخت یک کارت جدید از روی اطلاعات این کارت">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            کپی کارت
+          </button>
+          <button type="button" class="icon-btn-xs" data-close-modal="cardModal" title="بستن">✕</button>
+        </div>
+      </div>
+      <form id="cardForm" novalidate>
+        <div class="modal-body" id="cardModalBody">
+          <input type="hidden" id="cardIdInput" />
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="cardFrontInput">روی کارت (پرسش / واژه / مفهوم) *</label>
+              <button type="button" class="label-action-btn" id="swapCardSidesBtn" title="جابه‌جایی متن رو و پشت کارت">
+                ⇄ جابه‌جایی رو و پشت
+              </button>
+            </div>
+            <textarea class="textarea bidi-auto" id="cardFrontInput" dir="auto" required placeholder="مثلاً: Spaced Repetition چیست؟"></textarea>
+          </div>
+          <div class="field">
+            <label class="label" for="cardBackInput">پشت کارت (پاسخ / توضیح) *</label>
+            <textarea class="textarea bidi-auto" id="cardBackInput" dir="auto" required placeholder="مثلاً: تکنیک یادگیری مبتنی بر مرور در فواصل زمانی رو‌به‌افزایش"></textarea>
+          </div>
+          <div class="field">
+            <label class="label" for="cardNoteInput">یادداشت یا مثال (اختیاری)</label>
+            <textarea class="textarea textarea-compact bidi-auto" id="cardNoteInput" dir="auto" rows="1" placeholder="نکته تکمیلی، کد یا مثال کاربردی..."></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="cardGroupInput">گروه</label>
+              <div class="select-with-action">
+                <select class="select" id="cardGroupInput"></select>
+                <button type="button" class="inline-add-btn" id="inlineAddGroupToggleBtn" title="ساخت گروه جدید">+ گروه</button>
+              </div>
+              <div class="inline-group-creator" id="inlineGroupCreator">
+                <div class="inline-group-row">
+                  <input type="text" class="input" id="inlineGroupNameInput" placeholder="نام گروه جدید..." style="padding:8px 10px; font-size:13px;" />
+                  <button type="button" class="btn btn-primary" id="inlineGroupSaveBtn" style="height:37px; padding:0 12px; font-size:12.5px;">ساخت</button>
+                </div>
+                <div class="color-swatches" id="inlineGroupColorSwatches"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="jalaliDateTrigger">تاریخ ثبت (شمسی) *</label>
+              <input type="hidden" id="cardDateInput" />
+              <button type="button" class="jalali-date-trigger" id="jalaliDateTrigger" aria-haspopup="dialog" aria-expanded="false">
+                <span class="jalali-date-trigger-main">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" style="color:var(--accent-text); flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span class="jalali-date-trigger-text" id="jalaliDateTriggerText"></span>
+                </span>
+                <span class="date-rel-pill" id="jalaliDateRelBadge" style="display:none; flex-shrink:0;"></span>
+              </button>
+              <div class="quick-date-chips">
+                <button type="button" class="quick-date-chip" data-quick-date="today">امروز</button>
+                <button type="button" class="quick-date-chip" data-quick-date="yesterday">دیروز</button>
+                <button type="button" class="quick-date-chip" data-quick-date="prev" title="یک روز عقب‌تر">› روز قبل</button>
+                <button type="button" class="quick-date-chip" data-quick-date="next" title="یک روز جلوتر">روز بعد ‹</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="cardTagsInput">برچسب‌ها (با کاما یا ویرگول جدا کنید یا از پایین انتخاب کنید)</label>
+            <input type="text" class="input" id="cardTagsInput" placeholder="مثلاً: یادگیری، الگوریتم، مهم" />
+            <div class="tag-suggestions" id="cardTagSuggestions"></div>
+          </div>
+          <div class="edit-progress-box" id="editProgressBox">
+            <div class="label-row">
+              <span class="label" id="editReviewCountLabel">وضعیت یادگیری و مرور</span>
+              <button type="button" class="label-action-btn" id="resetCardProgressBtn" title="صفر کردن سطح تسلط و زمان‌بندی مرور برای امروز">
+                ↺ بازنشانی پیشرفت
+              </button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span class="label" style="font-size:11.5px;">سطح تسلط (۰ تا ۵)</span>
+                <div class="mastery-picker" id="cardMasteryPicker"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="cardNextReviewSelect" style="font-size:11.5px;">زمان مرور بعدی</label>
+                <select class="select" id="cardNextReviewSelect"></select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="deleteCardInModalBtn" style="margin-left:auto; display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+            حذف کارت
+          </button>
+          <button type="button" class="btn btn-secondary" data-close-modal="cardModal">انصراف</button>
+          <button type="button" class="btn btn-secondary" id="saveAndNextCardBtn">ذخیره و بعدی</button>
+          <button type="submit" class="btn btn-primary" id="saveCardSubmitBtn">افزودن کارت</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Jalali Calendar Popover -->
+  <div class="jalali-calendar-popover" id="jalaliCalendarPopover" role="dialog" aria-label="تقویم شمسی">
+    <div class="jcal-header">
+      <button type="button" class="jcal-nav-btn" id="jcalPrevMonthBtn" title="ماه قبل">›</button>
+      <span class="jcal-title" id="jcalTitle"></span>
+      <button type="button" class="jcal-nav-btn" id="jcalNextMonthBtn" title="ماه بعد">‹</button>
+    </div>
+    <div class="jcal-weekdays">
+      <span class="jcal-weekday">ش</span>
+      <span class="jcal-weekday">ی</span>
+      <span class="jcal-weekday">د</span>
+      <span class="jcal-weekday">س</span>
+      <span class="jcal-weekday">چ</span>
+      <span class="jcal-weekday">پ</span>
+      <span class="jcal-weekday">ج</span>
+    </div>
+    <div class="jcal-days" id="jcalDaysGrid"></div>
+    <div class="jcal-footer">
+      <button type="button" class="quick-date-chip" id="jcalGoTodayBtn">برو به امروز</button>
+      <button type="button" class="quick-date-chip" id="jcalCloseBtn">بستن</button>
+    </div>
+  </div>
+
+  <!-- Group Add/Edit Modal -->
+  <div class="modal-backdrop" id="groupModal">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title" id="groupModalTitle">گروه جدید</div>
+        <button type="button" class="icon-btn-xs" data-close-modal="groupModal" title="بستن">✕</button>
+      </div>
+      <form id="groupForm">
+        <div class="modal-body">
+          <input type="hidden" id="groupIdInput" />
+          <div class="field">
+            <label class="label" for="groupNameInput">نام گروه *</label>
+            <input type="text" class="input" id="groupNameInput" required placeholder="مثلاً: زبان انگلیسی، برنامه‌نویسی، عطرشناسی..." />
+          </div>
+          <div class="field">
+            <label class="label">رنگ شاخص</label>
+            <div class="color-swatches" id="groupColorSwatches"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="deleteGroupInModalBtn" style="margin-left:auto; display:none;">حذف گروه</button>
+          <button type="button" class="btn btn-secondary" data-close-modal="groupModal">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup / Import / Export Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-header">
+        <div class="modal-title">مدیریت و پشتیبان‌گیری داده‌ها</div>
+        <button type="button" class="icon-btn-xs" data-close-modal="backupModal" title="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
+          تمام کارت‌ها و گروه‌ها به صورت خودکار در مرورگر شما (<code>localStorage</code>) ذخیره می‌شوند و با رفرش صفحه از بین نمی‌روند. برای انتقال بین گوشی و کامپیوتر می‌توانید خروجی JSON بگیرید.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
+          <button class="btn btn-primary" id="exportJsonBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            دانلود نسخه پشتیبان (JSON)
+          </button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            بازیابی از فایل JSON
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button class="btn btn-danger" id="clearAllDataBtn" style="margin-top:8px;">
+            پاک‌سازی کامل همه داده‌ها
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Modal -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal" style="max-width: 460px;" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="installModalTitle">نصب اپلیکیشن روی گوشی</div>
+        <button type="button" class="icon-btn-xs" data-close-modal="installModal" title="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="install-notice" id="installFileProtocolNotice" style="display:none;">
+          در حال حاضر فایل را به صورت مستقیم از حافظه (<code>file://</code>) باز کرده‌اید. برای فعال شدن نصب مستقیم PWA و کارکرد آفلاین، کل پوشه پروژه (شامل <code>flashcards.html</code>، <code>manifest.json</code>، <code>sw.js</code> و پوشه <code>icons</code>) را روی یک هاست با <strong>HTTPS</strong> آپلود کنید.
+        </div>
+
+        <div class="install-ready-box" id="installPromptReadyBox" style="display:none;">
+          <p style="margin:0; font-size:13px; color:var(--text);">
+            مرورگر شما آماده نصب مستقیم اپلیکیشن «فلش‌کارت هوشمند» با دسترسی آفلاین است.
+          </p>
+          <button type="button" class="btn btn-primary" id="installModalTriggerBtn">
+            نصب فوری اپلیکیشن
+          </button>
+        </div>
+
+        <div id="installIosGuide" style="display:none;">
+          <div class="label" style="margin-bottom:6px;">راهنمای نصب در آیفون و آیپد (Safari)</div>
+          <ol class="install-steps">
+            <li class="install-step"><span class="install-step-num">۱</span><span>در نوار پایین مرورگر <strong>Safari</strong> روی دکمه <strong>Share</strong> (مربع با فلش رو به بالا) بزنید.</span></li>
+            <li class="install-step"><span class="install-step-num">۲</span><span>در منوی بازشده کمی پایین بیایید و گزینه <strong>Add to Home Screen</strong> (افزودن به صفحه اصلی) را انتخاب کنید.</span></li>
+            <li class="install-step"><span class="install-step-num">۳</span><span>در بالا سمت راست روی <strong>Add</strong> بزنید تا آیکون اپلیکیشن کنار برنامه‌های گوشی اضافه شود.</span></li>
+          </ol>
+        </div>
+
+        <div id="installManualGuide">
+          <div class="label" style="margin-bottom:6px;">راهنمای نصب در اندروید و دسکتاپ (Chrome / Edge)</div>
+          <ol class="install-steps">
+            <li class="install-step"><span class="install-step-num">۱</span><span>در مرورگر <strong>Chrome</strong> یا <strong>Edge</strong> روی منوی سه‌نقطه (<code>⋮</code>) در گوشه بالا بزنید.</span></li>
+            <li class="install-step"><span class="install-step-num">۲</span><span>گزینه <strong>Install app</strong> (نصب برنامه) یا <strong>Add to Home screen</strong> را انتخاب کنید.</span></li>
+            <li class="install-step"><span class="install-step-num">۳</span><span>روی <strong>Install</strong> بزنید تا برنامه به صورت تمام‌صفحه و آفلاین روی دستگاه نصب شود.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="installModal">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Mode Overlay -->
+  <div class="study-overlay" id="studyOverlay">
+    <div class="study-topbar">
+      <button class="btn btn-secondary" id="exitStudyBtn">
+        ✕ خروج
+      </button>
+      <div class="study-progress-wrap">
+        <div class="study-progress-meta">
+          <span id="studyCounter">۱ از ۵</span>
+          <span id="studyGroupTitle">مرور هوشمند</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="studyProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-secondary btn-icon" id="editStudyCardBtn" title="ویرایش کارت فعلی (کلید E)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        </button>
+        <button class="btn btn-secondary btn-icon" id="shuffleStudyBtn" title="بر زدن کارت‌ها">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        </button>
+        <button class="btn btn-secondary btn-icon" id="reverseStudyBtn" title="معکوس (اول پشت کارت)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="study-stage" id="studyStage"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'flashcards_studio_v1';
+      const GROUP_COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6', '#ef4444', '#14b8a6'];
+      const JALALI_MONTHS = [
+        'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+        'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+      ];
+      const PERSIAN_WEEKDAYS = [
+        'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'
+      ];
+
+      // --- Pure Jalali <-> Gregorian Engine (Borkowski / Jalaali algorithm) ---
+      const JALALI_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+
+      function div(a, b) {
+        return ~~(a / b);
+      }
+
+      function mod(a, b) {
+        return a - ~~(a / b) * b;
+      }
+
+      function jalCal(jy) {
+        const bl = JALALI_BREAKS.length;
+        const gy = jy + 621;
+        let leapJ = -14;
+        let jp = JALALI_BREAKS[0];
+        let jm = 0;
+        let jump = 0;
+
+        for (let i = 1; i < bl; i += 1) {
+          jm = JALALI_BREAKS[i];
+          jump = jm - jp;
+          if (jy < jm) break;
+          leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+          jp = jm;
+        }
+        let n = jy - jp;
+        leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+        if (mod(jump, 33) === 4 && jump - n === 4) {
+          leapJ += 1;
+        }
+        const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+        const march = 20 + leapJ - leapG;
+
+        if (jump - n < 6) {
+          n = n - jump + div(jump + 4, 33) * 33;
+        }
+        let leap = mod(mod(n + 1, 33) - 1, 4);
+        if (leap === -1) leap = 4;
+
+        return { leap, gy, march };
+      }
+
+      function g2d(gy, gm, gd) {
+        let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+          + div(153 * mod(gm + 9, 12) + 2, 5)
+          + gd - 34840408;
+        d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+        return d;
+      }
+
+      function d2g(jdn) {
+        let j = 4 * jdn + 139361631;
+        j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+        const i = div(mod(j, 1461), 4) * 5 + 308;
+        const gd = div(mod(i, 153), 5) + 1;
+        const gm = mod(div(i, 153), 12) + 1;
+        const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+        return { gy, gm, gd };
+      }
+
+      function j2d(jy, jm, jd) {
+        const r = jalCal(jy);
+        return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+      }
+
+      function d2j(jdn) {
+        const gy = d2g(jdn).gy;
+        let jy = gy - 621;
+        const r = jalCal(jy);
+        const jdn1f = g2d(gy, 3, r.march);
+        let k = jdn - jdn1f;
+        let jm, jd;
+        if (k >= 0) {
+          if (k <= 185) {
+            jm = 1 + div(k, 31);
+            jd = mod(k, 31) + 1;
+            return { jy, jm, jd };
+          } else {
+            k -= 186;
+          }
+        } else {
+          jy -= 1;
+          k += 179;
+          if (r.leap === 1) k += 1;
+        }
+        jm = 7 + div(k, 30);
+        jd = mod(k, 30) + 1;
+        return { jy, jm, jd };
+      }
+
+      function gregorianToJalali(gy, gm, gd) {
+        return d2j(g2d(gy, gm, gd));
+      }
+
+      function jalaliToGregorian(jy, jm, jd) {
+        return d2g(j2d(jy, jm, jd));
+      }
+
+      function isLeapJalaliYear(jy) {
+        return jalCal(jy).leap === 0;
+      }
+
+      function jalaliMonthLength(jy, jm) {
+        if (jm <= 6) return 31;
+        if (jm <= 11) return 30;
+        return isLeapJalaliYear(jy) ? 30 : 29;
+      }
+
+      // --- Date Helpers ---
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function addDaysISO(iso, delta) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + delta);
+        const yy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${yy}-${mm}-${dd}`;
+      }
+
+      function isoToJalali(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return gregorianToJalali(y, m, d);
+      }
+
+      function jalaliToISO(jy, jm, jd) {
+        const { gy, gm, gd } = jalaliToGregorian(jy, jm, jd);
+        return `${String(gy).padStart(4, '0')}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
+      }
+
+      function toPersianDigits(val) {
+        return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      }
+
+      function formatJalali(iso, withWeekday = true) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d, 12, 0, 0);
+        const { jy, jm, jd } = gregorianToJalali(y, m, d);
+        const base = `${toPersianDigits(jd)} ${JALALI_MONTHS[jm - 1]} ${toPersianDigits(jy)}`;
+        if (!withWeekday) return base;
+        return `${PERSIAN_WEEKDAYS[dt.getDay()]}، ${base}`;
+      }
+
+      function getRelativeDateLabel(iso) {
+        const today = getTodayISO();
+        if (iso === today) return 'امروز';
+        if (iso === addDaysISO(today, -1)) return 'دیروز';
+        if (iso === addDaysISO(today, 1)) return 'فردا';
+        return '';
+      }
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function parseTags(raw) {
+        const seen = new Set();
+        const result = [];
+        String(raw || '')
+          .split(/[,،]+/)
+          .map(t => t.trim())
+          .filter(Boolean)
+          .forEach(t => {
+            const key = t.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              result.push(t);
+            }
+          });
+        return result;
+      }
+
+      // --- Seed Data (first run only) ---
+      function createInitialData() {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(today, -1);
+        const threeDaysAgo = addDaysISO(today, -3);
+
+        const groups = [
+          { id: 'grp_general', name: 'عمومی', color: '#6366f1' },
+          { id: 'grp_lang', name: 'زبان انگلیسی', color: '#10b981' },
+          { id: 'grp_code', name: 'برنامه‌نویسی', color: '#f59e0b' }
+        ];
+
+        const cards = [
+          {
+            id: uid(),
+            front: 'تفاوت localStorage و sessionStorage چیست؟',
+            back: 'داده‌های localStorage با بستن یا رفرش مرورگر پاک نمی‌شوند، اما sessionStorage با بسته شدن تب مرورگر از بین می‌رود.',
+            note: 'ظرفیت هر دو معمولاً حدود ۵ مگابایت است.',
+            groupId: 'grp_code',
+            date: today,
+            tags: ['وب', 'مرورگر'],
+            mastery: 3,
+            reviewCount: 2,
+            nextReview: today,
+            createdAt: Date.now()
+          },
+          {
+            id: uid(),
+            front: 'Ephemeral',
+            back: 'زودگذر، ناپایدار، کوتاه‌مدت',
+            note: 'مثال: Ephemeral trends come and go quickly.',
+            groupId: 'grp_lang',
+            date: today,
+            tags: ['واژگان', 'آیلتس'],
+            mastery: 2,
+            reviewCount: 1,
+            nextReview: today,
+            createdAt: Date.now() - 1000
+          },
+          {
+            id: uid(),
+            front: 'اصل SRP در طراحی نرم‌افزار (SOLID) چه می‌گوید؟',
+            back: 'هر کلاس یا ماژول باید فقط یک مسئولیت مشخص داشته باشد و تنها یک دلیل برای تغییر داشته باشد.',
+            note: 'Single Responsibility Principle',
+            groupId: 'grp_code',
+            date: yesterday,
+            tags: ['معماری', 'SOLID'],
+            mastery: 4,
+            reviewCount: 4,
+            nextReview: addDaysISO(today, 2),
+            createdAt: Date.now() - 86400000
+          },
+          {
+            id: uid(),
+            front: 'قانون ۲ دقیقه برای غلبه بر اهمال‌کاری',
+            back: 'اگر انجام کاری کمتر از ۲ دقیقه زمان می‌برد، همین الان انجامش بده؛ برای کارهای بزرگ‌تر، فقط ۲ دقیقه اولش را شروع کن.',
+            note: 'از کتاب Atomic Habits',
+            groupId: 'grp_general',
+            date: threeDaysAgo,
+            tags: ['بهره‌وری'],
+            mastery: 5,
+            reviewCount: 5,
+            nextReview: addDaysISO(today, 5),
+            createdAt: Date.now() - 259200000
+          }
+        ];
+
+        return {
+          cards,
+          groups,
+          settings: {
+            theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+            viewMode: 'timeline',
+            sortBy: 'newest'
+          }
+        };
+      }
+
+      // --- State ---
+      let state = loadState();
+      let filters = {
+        search: '',
+        groupId: 'all',
+        dateRange: 'all', // all | today | yesterday | week | month | due
+        exactDate: ''
+      };
+      let revealAll = false;
+      const revealedCardIds = new Set();
+      const collapsedCardIds = new Set();
+      let selectedGroupColor = GROUP_COLORS[0];
+      let inlineGroupColor = GROUP_COLORS[0];
+      let lastDeletedCard = null;
+      let justSavedCardId = null;
+      let justSavedTimer = null;
+
+      // Card Modal Edit State
+      let modalMastery = 0;
+      let modalReviewCount = 0;
+
+      // Jalali Calendar Popover State
+      const jcal = {
+        open: false,
+        viewYear: 1405,
+        viewMonth: 9
+      };
+
+      // Study State
+      let study = {
+        active: false,
+        queue: [],
+        index: 0,
+        flipped: false,
+        reverse: false,
+        completed: 0,
+        title: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const init = createInitialData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+            return init;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.cards) || !Array.isArray(parsed.groups)) {
+            throw new Error('Invalid state');
+          }
+          if (!parsed.groups.length) {
+            parsed.groups = [{ id: 'grp_general', name: 'عمومی', color: '#6366f1' }];
+          }
+          parsed.settings = parsed.settings || {};
+          if (!parsed.settings.theme) parsed.settings.theme = 'light';
+          if (!parsed.settings.viewMode) parsed.settings.viewMode = 'timeline';
+          if (!parsed.settings.sortBy) parsed.settings.sortBy = 'newest';
+          return parsed;
+        } catch (e) {
+          const init = createInitialData();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(init)); } catch (_) {}
+          return init;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const badge = document.getElementById('saveBadge');
+          if (badge) {
+            badge.style.opacity = '0.5';
+            setTimeout(() => { badge.style.opacity = '1'; }, 150);
+          }
+        } catch (e) {
+          showToast('خطا در ذخیره‌سازی محلی مرورگر (فضا پر یا دسترسی محدود است).');
+        }
+      }
+
+      // --- Theme ---
+      function applyTheme() {
+        const isDark = state.settings.theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeIconSun').style.display = isDark ? 'block' : 'none';
+        document.getElementById('themeIconMoon').style.display = isDark ? 'none' : 'block';
+        const meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', isDark ? '#090d16' : '#f6f7fb');
+      }
+
+      // --- Filtering ---
+      function getFilteredCards() {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(today, -1);
+        const weekAgo = addDaysISO(today, -7);
+        const monthAgo = addDaysISO(today, -30);
+        const q = filters.search.trim().toLowerCase();
+        const sortBy = state.settings.sortBy || 'newest';
+
+        return state.cards
+          .filter(card => {
+            if (filters.groupId !== 'all' && card.groupId !== filters.groupId) return false;
+
+            if (filters.exactDate) {
+              if (card.date !== filters.exactDate) return false;
+            } else {
+              if (filters.dateRange === 'today' && card.date !== today) return false;
+              if (filters.dateRange === 'yesterday' && card.date !== yesterday) return false;
+              if (filters.dateRange === 'week' && card.date < weekAgo) return false;
+              if (filters.dateRange === 'month' && card.date < monthAgo) return false;
+              if (filters.dateRange === 'due' && (card.nextReview || card.date) > today) return false;
+            }
+
+            if (q) {
+              const grp = state.groups.find(g => g.id === card.groupId);
+              const hay = [
+                card.front,
+                card.back,
+                card.note || '',
+                (card.tags || []).join(' '),
+                grp ? grp.name : ''
+              ].join(' ').toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => {
+            if (sortBy === 'oldest') {
+              if (a.date !== b.date) return a.date.localeCompare(b.date);
+              return (a.createdAt || 0) - (b.createdAt || 0);
+            }
+            if (sortBy === 'due') {
+              const da = a.nextReview || a.date;
+              const db = b.nextReview || b.date;
+              if (da !== db) return da.localeCompare(db);
+              return (a.mastery || 0) - (b.mastery || 0);
+            }
+            if (sortBy === 'mastery_asc') {
+              const ma = a.mastery || 0;
+              const mb = b.mastery || 0;
+              if (ma !== mb) return ma - mb;
+              return b.date.localeCompare(a.date);
+            }
+            // default: newest
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+      }
+
+      // --- Rendering ---
+      function renderAll() {
+        applyTheme();
+        if (filters.exactDate && !state.cards.some(c => c.date === filters.exactDate)) {
+          filters.exactDate = '';
+        }
+        renderSidebar();
+        renderQuickGroupPills();
+        renderExactDateSelect();
+        renderViewToggle();
+        renderCards();
+      }
+
+      function renderSidebar() {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(today, -1);
+        const weekAgo = addDaysISO(today, -7);
+        const monthAgo = addDaysISO(today, -30);
+
+        const dateItems = [
+          { id: 'all', label: 'همه تاریخ‌ها', icon: '📚', count: state.cards.length },
+          { id: 'today', label: 'امروز', icon: '☀️', count: state.cards.filter(c => c.date === today).length },
+          { id: 'yesterday', label: 'دیروز', icon: '🌙', count: state.cards.filter(c => c.date === yesterday).length },
+          { id: 'week', label: '۷ روز اخیر', icon: '🗓️', count: state.cards.filter(c => c.date >= weekAgo).length },
+          { id: 'month', label: '۳۰ روز اخیر', icon: '📆', count: state.cards.filter(c => c.date >= monthAgo).length },
+          { id: 'due', label: 'نیازمند مرور', icon: '⚡', count: state.cards.filter(c => (c.nextReview || c.date) <= today).length }
+        ];
+
+        const dateNavList = document.getElementById('dateNavList');
+        dateNavList.innerHTML = dateItems.map(item => `
+          <button class="nav-item ${!filters.exactDate && filters.dateRange === item.id ? 'active' : ''}" data-date-range="${item.id}">
+            <span class="nav-item-left">
+              <span>${item.icon}</span>
+              <span class="nav-item-label">${item.label}</span>
+            </span>
+            <span class="nav-count">${toPersianDigits(item.count)}</span>
+          </button>
+        `).join('');
+
+        // Groups
+        const groupNavList = document.getElementById('groupNavList');
+        const allGroupsHtml = `
+          <button class="nav-item ${filters.groupId === 'all' ? 'active' : ''}" data-group-id="all">
+            <span class="nav-item-left">
+              <span class="group-dot" style="background: var(--text-muted);"></span>
+              <span class="nav-item-label">همه گروه‌ها</span>
+            </span>
+            <span class="nav-count">${toPersianDigits(state.cards.length)}</span>
+          </button>
+        `;
+
+        const groupsHtml = state.groups.map(grp => {
+          const cnt = state.cards.filter(c => c.groupId === grp.id).length;
+          return `
+            <div class="group-row">
+              <button class="nav-item ${filters.groupId === grp.id ? 'active' : ''}" data-group-id="${grp.id}">
+                <span class="nav-item-left">
+                  <span class="group-dot" style="background: ${grp.color};"></span>
+                  <span class="nav-item-label">${escapeHtml(grp.name)}</span>
+                </span>
+                <span class="nav-count">${toPersianDigits(cnt)}</span>
+              </button>
+              <div class="group-actions">
+                <button class="icon-btn-xs" data-edit-group="${grp.id}" title="ویرایش گروه">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        groupNavList.innerHTML = allGroupsHtml + groupsHtml;
+
+        // Stats
+        const total = state.cards.length;
+        const due = state.cards.filter(c => (c.nextReview || c.date) <= today).length;
+        const avgMastery = total
+          ? Math.round((state.cards.reduce((s, c) => s + (c.mastery || 0), 0) / (total * 5)) * 100)
+          : 0;
+
+        document.getElementById('statTotal').textContent = toPersianDigits(total);
+        document.getElementById('statDue').textContent = toPersianDigits(due);
+        document.getElementById('statMastery').textContent = toPersianDigits(avgMastery) + '٪';
+        document.getElementById('statProgressBar').style.width = avgMastery + '%';
+      }
+
+      function renderQuickGroupPills() {
+        const container = document.getElementById('quickGroupPills');
+        const pills = [
+          `<button class="pill ${filters.groupId === 'all' ? 'active' : ''}" data-quick-group="all">همه <span class="pill-count">${toPersianDigits(state.cards.length)}</span></button>`,
+          ...state.groups.map(g => {
+            const cnt = state.cards.filter(c => c.groupId === g.id).length;
+            return `<button class="pill ${filters.groupId === g.id ? 'active' : ''}" data-quick-group="${g.id}">
+              <span class="group-dot" style="background:${g.color}; width:8px; height:8px;"></span>
+              <span>${escapeHtml(g.name)}</span>
+              <span class="pill-count">${toPersianDigits(cnt)}</span>
+            </button>`;
+          }),
+          `<button class="pill pill-add-group" id="quickAddGroupPill" title="ایجاد گروه جدید">+ گروه جدید</button>`
+        ];
+        container.innerHTML = pills.join('');
+      }
+
+      function renderExactDateSelect() {
+        const select = document.getElementById('exactDateSelect');
+        const dates = [...new Set(state.cards.map(c => c.date))].sort((a, b) => b.localeCompare(a));
+        const options = ['<option value="">فیلتر تاریخ دقیق...</option>'].concat(
+          dates.map(d => {
+            const rel = getRelativeDateLabel(d);
+            const label = rel ? `${rel} — ${formatJalali(d, false)}` : formatJalali(d, false);
+            return `<option value="${d}" ${filters.exactDate === d ? 'selected' : ''}>${label}</option>`;
+          })
+        );
+        select.innerHTML = options.join('');
+      }
+
+      function renderViewToggle() {
+        document.getElementById('viewTimelineBtn').classList.toggle('active', state.settings.viewMode === 'timeline');
+        document.getElementById('viewGridBtn').classList.toggle('active', state.settings.viewMode === 'grid');
+        document.getElementById('sortSelect').value = state.settings.sortBy || 'newest';
+      }
+
+      const MASONRY_MIN_COL_WIDTH = 290;
+      const MASONRY_GAP = 16;
+
+      function getMasonryColumnCount(containerWidth) {
+        if (!containerWidth) return 1;
+        return Math.max(1, Math.floor((containerWidth + MASONRY_GAP) / (MASONRY_MIN_COL_WIDTH + MASONRY_GAP)));
+      }
+
+      function layoutMasonryGrid(grid, force = false) {
+        if (!grid) return;
+        const containerWidth = grid.clientWidth || (grid.parentElement ? grid.parentElement.clientWidth : 0);
+        const colCount = getMasonryColumnCount(containerWidth);
+        const prevCols = Number(grid.dataset.masonryCols || 0);
+
+        if (!force && prevCols === colCount && grid.classList.contains('masonry-active')) {
+          return;
+        }
+
+        const cards = Array.from(grid.querySelectorAll('.card-item'));
+        cards.sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
+
+        grid.dataset.masonryCols = String(colCount);
+        grid.classList.add('masonry-active');
+        grid.innerHTML = '';
+
+        const cols = [];
+        for (let i = 0; i < colCount; i++) {
+          const col = document.createElement('div');
+          col.className = 'masonry-col';
+          cols.push(col);
+          grid.appendChild(col);
+        }
+
+        if (colCount <= 1) {
+          const frag = document.createDocumentFragment();
+          cards.forEach(c => frag.appendChild(c));
+          cols[0].appendChild(frag);
+          return;
+        }
+
+        if (cards.length <= colCount) {
+          cards.forEach((card, idx) => cols[idx].appendChild(card));
+          return;
+        }
+
+        // Measure all cards in cols[0] (exact final column width) in a single reflow
+        const measureFrag = document.createDocumentFragment();
+        cards.forEach(card => measureFrag.appendChild(card));
+        cols[0].appendChild(measureFrag);
+
+        const heights = cards.map(card => card.offsetHeight);
+
+        // Greedy shortest-column placement (ties break right-to-left: col 0, 1, 2...)
+        const colHeights = new Array(colCount).fill(0);
+        const colFrags = cols.map(() => document.createDocumentFragment());
+
+        for (let i = 0; i < cards.length; i++) {
+          let targetCol = 0;
+          let minH = colHeights[0];
+          for (let c = 1; c < colCount; c++) {
+            if (colHeights[c] < minH) {
+              minH = colHeights[c];
+              targetCol = c;
+            }
+          }
+          colFrags[targetCol].appendChild(cards[i]);
+          colHeights[targetCol] += heights[i] + MASONRY_GAP;
+        }
+
+        for (let c = 0; c < colCount; c++) {
+          cols[c].appendChild(colFrags[c]);
+        }
+      }
+
+      function layoutAllMasonryGrids(force = false) {
+        document.querySelectorAll('#cardsContainer .cards-grid').forEach(grid => {
+          layoutMasonryGrid(grid, force);
+        });
+      }
+
+      function renderCards() {
+        const filtered = getFilteredCards();
+        const container = document.getElementById('cardsContainer');
+        const studyBtn = document.getElementById('startStudyBtn');
+        const hasActiveFilter = Boolean(filters.search || filters.groupId !== 'all' || filters.dateRange !== 'all' || filters.exactDate);
+
+        document.getElementById('studyBtnCount').textContent = toPersianDigits(filtered.length);
+        studyBtn.disabled = filtered.length === 0;
+        document.getElementById('clearFiltersStripBtn').style.display = hasActiveFilter ? 'inline-flex' : 'none';
+
+        const revealBtn = document.getElementById('toggleRevealAllBtn');
+        revealBtn.style.display = filtered.length > 0 ? 'inline-flex' : 'none';
+        revealBtn.textContent = revealAll ? 'بستن همه پاسخ‌ها' : 'نمایش همه پاسخ‌ها';
+        revealBtn.classList.toggle('active', revealAll);
+
+        const activeGroup = filters.groupId !== 'all' ? state.groups.find(g => g.id === filters.groupId) : null;
+        document.getElementById('resultsSummary').textContent =
+          filtered.length === 0
+            ? 'کارتی یافت نشد'
+            : `نمایش ${toPersianDigits(filtered.length)} کارت`
+              + (activeGroup ? ` در «${activeGroup.name}»` : '')
+              + (filters.search ? ` برای «${filters.search}»` : '');
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🗂️</div>
+              <div class="empty-title">هیچ کارتی با این فیلتر پیدا نشد</div>
+              <div class="empty-desc">می‌توانید فیلتر تاریخ یا جستجو را تغییر دهید یا همین حالا یک فلش‌کارت جدید بسازید.</div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+                <button class="btn btn-primary" id="emptyAddCardBtn">+ افزودن کارت جدید</button>
+                ${hasActiveFilter
+                  ? `<button class="btn btn-secondary" id="resetFiltersBtn">پاک کردن فیلترها</button>`
+                  : ''}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.settings.viewMode === 'timeline') {
+          const groupedByDate = new Map();
+          for (const card of filtered) {
+            if (!groupedByDate.has(card.date)) groupedByDate.set(card.date, []);
+            groupedByDate.get(card.date).push(card);
+          }
+
+          let html = '';
+          for (const [date, cards] of groupedByDate.entries()) {
+            const rel = getRelativeDateLabel(date);
+            html += `
+              <div class="date-section">
+                <div class="date-header">
+                  <div class="date-header-left">
+                    <span class="date-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                      ${formatJalali(date, true)}
+                    </span>
+                    ${rel ? `<span class="date-rel-pill">${rel}</span>` : ''}
+                    <span class="date-count-pill">${toPersianDigits(cards.length)} کارت</span>
+                  </div>
+                  <button class="date-study-btn" data-study-date="${date}">
+                    ▶ مرور این تاریخ
+                  </button>
+                </div>
+                <div class="cards-grid">
+                  ${cards.map((c, idx) => renderCardHtml(c, idx)).join('')}
+                </div>
+              </div>
+            `;
+          }
+          container.innerHTML = html;
+        } else {
+          container.innerHTML = `<div class="cards-grid">${filtered.map((c, idx) => renderCardHtml(c, idx)).join('')}</div>`;
+        }
+
+        layoutAllMasonryGrids(true);
+      }
+
+      function renderCardHtml(card, orderIndex = 0) {
+        const grp = state.groups.find(g => g.id === card.groupId) || { name: 'عمومی', color: '#64748b' };
+        const m = card.mastery || 0;
+        const today = getTodayISO();
+        const isDue = (card.nextReview || card.date) <= today;
+        const isRevealed = revealAll ? !collapsedCardIds.has(card.id) : revealedCardIds.has(card.id);
+        const isJustSaved = card.id === justSavedCardId;
+        const dots = Array.from({ length: 5 }, (_, i) => `<span class="m-dot ${i < m ? 'filled' : ''}"></span>`).join('');
+        const tagsHtml = (card.tags || []).slice(0, 3).map(t => `<span class="tag clickable" data-tag-filter="${escapeHtml(t)}" title="فیلتر با برچسب">#${escapeHtml(t)}</span>`).join('');
+
+        return `
+          <article class="card-item ${isRevealed ? 'revealed' : ''} ${isJustSaved ? 'just-saved' : ''}" data-card-id="${card.id}" data-order="${orderIndex}">
+            <div class="card-top">
+              <span class="card-group-chip">
+                <span class="group-dot" style="background:${grp.color}; width:8px; height:8px;"></span>
+                ${escapeHtml(grp.name)}
+              </span>
+              <div class="card-actions">
+                ${isDue ? `<span class="card-due-dot" title="آماده برای مرور">مرور</span>` : ''}
+                <button class="card-action-btn" data-edit-card="${card.id}" title="ویرایش">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </button>
+                <button class="card-action-btn delete" data-delete-card="${card.id}" title="حذف">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-front-text">${escapeHtml(card.front)}</div>
+              <div class="card-hint-preview">👆 برای دیدن پاسخ کلیک کنید</div>
+              <div class="card-back-box">
+                <div class="card-back-text">${escapeHtml(card.back)}</div>
+                ${card.note ? `<div class="card-note"><span class="note-icon">💡</span><span class="note-text">${escapeHtml(card.note)}</span></div>` : ''}
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-tags">${tagsHtml || `<span style="font-size:11px; color:var(--text-muted);">${formatJalali(card.date, false)}</span>`}</div>
+              <div class="mastery-dots" title="سطح تسلط: ${toPersianDigits(m)} از ۵">${dots}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      // --- Jalali Calendar Popover ---
+      const jalaliPopoverEl = document.getElementById('jalaliCalendarPopover');
+      const jalaliTriggerEl = document.getElementById('jalaliDateTrigger');
+
+      function positionJalaliCalendar() {
+        if (!jcal.open) return;
+        const rect = jalaliTriggerEl.getBoundingClientRect();
+        const popW = jalaliPopoverEl.offsetWidth || 284;
+        const popH = jalaliPopoverEl.offsetHeight || 310;
+        const margin = 8;
+
+        let left = rect.right - popW;
+        if (left < margin) left = margin;
+        if (left + popW > window.innerWidth - margin) {
+          left = Math.max(margin, window.innerWidth - popW - margin);
+        }
+
+        let top = rect.bottom + 6;
+        if (top + popH > window.innerHeight - margin && rect.top - popH - 6 >= margin) {
+          top = rect.top - popH - 6;
+        } else if (top + popH > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popH - margin);
+        }
+
+        jalaliPopoverEl.style.left = `${Math.round(left)}px`;
+        jalaliPopoverEl.style.top = `${Math.round(top)}px`;
+      }
+
+      function renderJalaliCalendar() {
+        const selectedIso = document.getElementById('cardDateInput').value || getTodayISO();
+        const todayIso = getTodayISO();
+        const jy = jcal.viewYear;
+        const jm = jcal.viewMonth;
+
+        document.getElementById('jcalTitle').textContent = `${JALALI_MONTHS[jm - 1]} ${toPersianDigits(jy)}`;
+
+        const firstGreg = jalaliToGregorian(jy, jm, 1);
+        const firstJsDay = new Date(firstGreg.gy, firstGreg.gm - 1, firstGreg.gd, 12, 0, 0).getDay();
+        const startOffset = (firstJsDay + 1) % 7; // Saturday = 0 .. Friday = 6
+        const daysInMonth = jalaliMonthLength(jy, jm);
+
+        let html = '';
+        for (let i = 0; i < startOffset; i++) {
+          html += `<button type="button" class="jcal-day" disabled aria-hidden="true"></button>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = jalaliToISO(jy, jm, day);
+          const classes = ['jcal-day'];
+          if (iso === todayIso) classes.push('today');
+          if (iso === selectedIso) classes.push('selected');
+          html += `<button type="button" class="${classes.join(' ')}" data-jcal-iso="${iso}">${toPersianDigits(day)}</button>`;
+        }
+
+        document.getElementById('jcalDaysGrid').innerHTML = html;
+      }
+
+      function openJalaliCalendar() {
+        const currentIso = document.getElementById('cardDateInput').value || getTodayISO();
+        const { jy, jm } = isoToJalali(currentIso);
+        jcal.viewYear = jy;
+        jcal.viewMonth = jm;
+        jcal.open = true;
+        renderJalaliCalendar();
+        jalaliPopoverEl.classList.add('open');
+        jalaliTriggerEl.classList.add('open');
+        jalaliTriggerEl.setAttribute('aria-expanded', 'true');
+        positionJalaliCalendar();
+      }
+
+      function closeJalaliCalendar() {
+        if (!jcal.open) return;
+        jcal.open = false;
+        jalaliPopoverEl.classList.remove('open');
+        jalaliTriggerEl.classList.remove('open');
+        jalaliTriggerEl.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCardDateISO(iso) {
+        document.getElementById('cardDateInput').value = iso;
+        updateCardDatePreview();
+      }
+
+      function updateCardDatePreview() {
+        const val = document.getElementById('cardDateInput').value || getTodayISO();
+        const textEl = document.getElementById('jalaliDateTriggerText');
+        const badgeEl = document.getElementById('jalaliDateRelBadge');
+        if (textEl) {
+          textEl.textContent = formatJalali(val, true);
+        }
+        if (badgeEl) {
+          const rel = getRelativeDateLabel(val);
+          if (rel) {
+            badgeEl.textContent = rel;
+            badgeEl.style.display = 'inline-flex';
+          } else {
+            badgeEl.textContent = '';
+            badgeEl.style.display = 'none';
+          }
+        }
+        const today = getTodayISO();
+        const yesterday = addDaysISO(today, -1);
+        document.querySelectorAll('[data-quick-date]').forEach(btn => {
+          const mode = btn.dataset.quickDate;
+          btn.classList.toggle('active',
+            (mode === 'today' && val === today) ||
+            (mode === 'yesterday' && val === yesterday)
+          );
+        });
+        if (jcal.open) {
+          const { jy, jm } = isoToJalali(val);
+          jcal.viewYear = jy;
+          jcal.viewMonth = jm;
+          renderJalaliCalendar();
+        }
+      }
+
+      // --- Modals & CRUD ---
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        if (id === 'cardModal') closeJalaliCalendar();
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function renderInlineGroupSwatches() {
+        const wrap = document.getElementById('inlineGroupColorSwatches');
+        wrap.innerHTML = GROUP_COLORS.map(c => `
+          <button type="button" class="swatch ${c === inlineGroupColor ? 'selected' : ''}" style="background:${c}; width:24px; height:24px;" data-inline-color="${c}"></button>
+        `).join('');
+      }
+
+      function populateCardGroupSelect(selectedId = null) {
+        const select = document.getElementById('cardGroupInput');
+        select.innerHTML = state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+        if (selectedId && state.groups.some(g => g.id === selectedId)) {
+          select.value = selectedId;
+        }
+      }
+
+      function renderCardTagSuggestions() {
+        const wrap = document.getElementById('cardTagSuggestions');
+        if (!wrap) return;
+        const freq = new Map();
+        state.cards.forEach(c => {
+          (c.tags || []).forEach(t => {
+            const clean = String(t).trim();
+            if (!clean) return;
+            const key = clean.toLowerCase();
+            if (!freq.has(key)) freq.set(key, { label: clean, count: 0 });
+            freq.get(key).count += 1;
+          });
+        });
+
+        const currentTags = parseTags(document.getElementById('cardTagsInput').value);
+        const currentSet = new Set(currentTags.map(t => t.toLowerCase()));
+
+        const sorted = [...freq.values()]
+          .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'fa'))
+          .slice(0, 12);
+
+        if (!sorted.length) {
+          wrap.innerHTML = '';
+          return;
+        }
+
+        wrap.innerHTML = sorted.map(item => {
+          const isSelected = currentSet.has(item.label.toLowerCase());
+          return `<button type="button" class="tag-chip-btn ${isSelected ? 'selected' : ''}" data-suggest-tag="${escapeHtml(item.label)}">${isSelected ? '✓ ' : '+ '}#${escapeHtml(item.label)}</button>`;
+        }).join('');
+      }
+
+      function renderCardMasteryPicker() {
+        const wrap = document.getElementById('cardMasteryPicker');
+        if (!wrap) return;
+        wrap.innerHTML = Array.from({ length: 6 }, (_, lvl) => `
+          <button type="button" class="mastery-level-btn ${lvl === modalMastery ? 'active' : ''}" data-mastery-level="${lvl}" aria-pressed="${lvl === modalMastery}" title="سطح تسلط ${toPersianDigits(lvl)} از ۵">${toPersianDigits(lvl)}</button>
+        `).join('');
+      }
+
+      function populateNextReviewSelect(currentNextReview = null) {
+        const select = document.getElementById('cardNextReviewSelect');
+        if (!select) return;
+        const today = getTodayISO();
+        const presets = [
+          { value: today, label: 'امروز (آماده مرور)' },
+          { value: addDaysISO(today, 1), label: 'فردا (+۱ روز)' },
+          { value: addDaysISO(today, 2), label: '۲ روز بعد' },
+          { value: addDaysISO(today, 5), label: '۵ روز بعد' },
+          { value: addDaysISO(today, 7), label: '۱ هفته بعد' },
+          { value: addDaysISO(today, 14), label: '۲ هفته بعد' },
+          { value: addDaysISO(today, 30), label: '۱ ماه بعد' }
+        ];
+
+        const target = currentNextReview || today;
+        const options = [...presets];
+        if (!options.some(o => o.value === target)) {
+          options.unshift({
+            value: target,
+            label: `تاریخ فعلی (${formatJalali(target, false)})`
+          });
+        }
+
+        select.innerHTML = options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+        select.value = target;
+      }
+
+      function updateEditReviewCountLabel() {
+        const lbl = document.getElementById('editReviewCountLabel');
+        if (!lbl) return;
+        lbl.textContent = modalReviewCount > 0
+          ? `وضعیت یادگیری و مرور (${toPersianDigits(modalReviewCount)} بار مرور)`
+          : 'وضعیت یادگیری و مرور (هنوز مرور نشده)';
+      }
+
+      function openCardModal(cardId = null) {
+        closeJalaliCalendar();
+        populateCardGroupSelect();
+        document.getElementById('inlineGroupCreator').classList.remove('open');
+        document.getElementById('inlineAddGroupToggleBtn').classList.remove('active');
+        document.getElementById('inlineGroupNameInput').value = '';
+        inlineGroupColor = GROUP_COLORS[state.groups.length % GROUP_COLORS.length];
+        renderInlineGroupSwatches();
+
+        const saveAndNextBtn = document.getElementById('saveAndNextCardBtn');
+        const saveSubmitBtn = document.getElementById('saveCardSubmitBtn');
+        const duplicateBtn = document.getElementById('duplicateCardInModalBtn');
+        const deleteBtn = document.getElementById('deleteCardInModalBtn');
+        const progressBox = document.getElementById('editProgressBox');
+
+        if (cardId) {
+          const card = state.cards.find(c => c.id === cardId);
+          if (!card) return;
+          document.getElementById('cardModalTitle').textContent = 'ویرایش فلش‌کارت';
+          saveSubmitBtn.textContent = 'ذخیره تغییرات';
+          document.getElementById('cardIdInput').value = card.id;
+          document.getElementById('cardFrontInput').value = card.front;
+          document.getElementById('cardBackInput').value = card.back;
+          document.getElementById('cardNoteInput').value = card.note || '';
+          populateCardGroupSelect(card.groupId);
+          document.getElementById('cardDateInput').value = card.date || getTodayISO();
+          document.getElementById('cardTagsInput').value = (card.tags || []).join('، ');
+
+          modalMastery = Math.max(0, Math.min(5, Number(card.mastery) || 0));
+          modalReviewCount = Math.max(0, Number(card.reviewCount) || 0);
+          updateEditReviewCountLabel();
+          renderCardMasteryPicker();
+          populateNextReviewSelect(card.nextReview || card.date || getTodayISO());
+
+          saveAndNextBtn.style.display = 'none';
+          duplicateBtn.style.display = 'inline-flex';
+          deleteBtn.style.display = 'inline-flex';
+          progressBox.classList.add('visible');
+        } else {
+          document.getElementById('cardModalTitle').textContent = 'افزودن کارت جدید';
+          saveSubmitBtn.textContent = 'افزودن کارت';
+          document.getElementById('cardIdInput').value = '';
+          document.getElementById('cardForm').reset();
+          document.getElementById('cardDateInput').value = filters.exactDate || getTodayISO();
+          if (filters.groupId !== 'all' && state.groups.some(g => g.id === filters.groupId)) {
+            document.getElementById('cardGroupInput').value = filters.groupId;
+          }
+          modalMastery = 0;
+          modalReviewCount = 0;
+          saveAndNextBtn.style.display = 'inline-flex';
+          duplicateBtn.style.display = 'none';
+          deleteBtn.style.display = 'none';
+          progressBox.classList.remove('visible');
+        }
+
+        updateCardDatePreview();
+        renderCardTagSuggestions();
+        openModal('cardModal');
+        const bodyEl = document.getElementById('cardModalBody');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        setTimeout(() => document.getElementById('cardFrontInput').focus(), 60);
+      }
+
+      function openGroupModal(groupId = null) {
+        const deleteBtn = document.getElementById('deleteGroupInModalBtn');
+        if (groupId) {
+          const grp = state.groups.find(g => g.id === groupId);
+          if (!grp) return;
+          document.getElementById('groupModalTitle').textContent = 'ویرایش گروه';
+          document.getElementById('groupIdInput').value = grp.id;
+          document.getElementById('groupNameInput').value = grp.name;
+          selectedGroupColor = grp.color;
+          deleteBtn.style.display = state.groups.length > 1 ? 'inline-flex' : 'none';
+        } else {
+          document.getElementById('groupModalTitle').textContent = 'ایجاد گروه جدید';
+          document.getElementById('groupIdInput').value = '';
+          document.getElementById('groupNameInput').value = '';
+          selectedGroupColor = GROUP_COLORS[state.groups.length % GROUP_COLORS.length];
+          deleteBtn.style.display = 'none';
+        }
+        renderColorSwatches();
+        openModal('groupModal');
+        setTimeout(() => document.getElementById('groupNameInput').focus(), 60);
+      }
+
+      function renderColorSwatches() {
+        const wrap = document.getElementById('groupColorSwatches');
+        wrap.innerHTML = GROUP_COLORS.map(c => `
+          <button type="button" class="swatch ${c === selectedGroupColor ? 'selected' : ''}" style="background:${c};" data-color="${c}"></button>
+        `).join('');
+      }
+
+      function deleteCard(cardId) {
+        const idx = state.cards.findIndex(c => c.id === cardId);
+        if (idx === -1) return;
+        const deleted = state.cards[idx];
+        lastDeletedCard = { card: deleted, idx };
+        revealedCardIds.delete(cardId);
+        collapsedCardIds.delete(cardId);
+        state.cards.splice(idx, 1);
+
+        if (study.active) {
+          const qIdx = study.queue.findIndex(c => c.id === cardId);
+          if (qIdx !== -1) {
+            study.queue.splice(qIdx, 1);
+            if (qIdx < study.index) {
+              study.index = Math.max(0, study.index - 1);
+            } else if (study.index >= study.queue.length && study.queue.length > 0) {
+              study.index = study.queue.length;
+            }
+            study.flipped = false;
+          }
+          if (!study.queue.length) {
+            exitStudy();
+          } else {
+            renderStudyStage();
+          }
+        }
+
+        saveState();
+        renderAll();
+        showToast('کارت حذف شد.', 'بازگردانی', () => {
+          if (lastDeletedCard) {
+            const insertAt = Math.min(lastDeletedCard.idx, state.cards.length);
+            state.cards.splice(insertAt, 0, lastDeletedCard.card);
+            lastDeletedCard = null;
+            saveState();
+            renderAll();
+          }
+        });
+      }
+
+      // --- Study Mode ---
+      function startStudy(cards, title = 'مرور هوشمند') {
+        if (!cards.length) return;
+        study = {
+          active: true,
+          queue: cards.map(c => ({ ...c })),
+          index: 0,
+          flipped: false,
+          reverse: false,
+          completed: 0,
+          title
+        };
+        document.getElementById('studyOverlay').classList.add('open');
+        renderStudyStage();
+      }
+
+      function exitStudy() {
+        study.active = false;
+        document.getElementById('studyOverlay').classList.remove('open');
+        renderAll();
+      }
+
+      function renderStudyControlsHtml() {
+        return `
+          ${study.flipped ? `
+            <div class="rating-grid">
+              <button class="rate-btn rate-hard" data-rate="1">
+                <span>سخت بود</span>
+                <small>مرور امروز (کلید ۱)</small>
+              </button>
+              <button class="rate-btn rate-good" data-rate="2">
+                <span>متوسط</span>
+                <small>۲ روز بعد (کلید ۲)</small>
+              </button>
+              <button class="rate-btn rate-easy" data-rate="3">
+                <span>آسان / بلدم</span>
+                <small>۵ روز بعد (کلید ۳)</small>
+              </button>
+            </div>
+          ` : `
+            <button class="btn btn-primary" id="flipActionBtn" style="height:48px; font-size:15px;">
+              نمایش پاسخ (Space)
+            </button>
+          `}
+          <div class="study-nav-row">
+            <button class="btn btn-secondary" id="prevStudyBtn" ${study.index === 0 ? 'disabled style="opacity:.45;"' : ''}>→ قبلی</button>
+            <button class="btn btn-secondary" id="nextStudyBtn">بعدی ←</button>
+          </div>
+        `;
+      }
+
+      function toggleStudyFlip() {
+        study.flipped = !study.flipped;
+        const flipCard = document.getElementById('flipCard');
+        const controls = document.getElementById('studyControls');
+        if (flipCard && controls) {
+          flipCard.classList.toggle('flipped', study.flipped);
+          controls.innerHTML = renderStudyControlsHtml();
+        } else {
+          renderStudyStage();
+        }
+      }
+
+      function renderStudyStage() {
+        const stage = document.getElementById('studyStage');
+        const total = study.queue.length;
+        const done = total === 0 || study.index >= total;
+
+        document.getElementById('studyGroupTitle').textContent = study.title;
+        document.getElementById('reverseStudyBtn').classList.toggle('active-toggle', study.reverse);
+        const editStudyBtn = document.getElementById('editStudyCardBtn');
+        if (editStudyBtn) {
+          editStudyBtn.disabled = done;
+          editStudyBtn.style.opacity = done ? '0.45' : '';
+        }
+
+        document.getElementById('studyCounter').textContent = done
+          ? 'تکمیل شد!'
+          : `${toPersianDigits(study.index + 1)} از ${toPersianDigits(total)}`;
+        document.getElementById('studyProgressBar').style.width = total
+          ? `${Math.round((Math.min(study.index, total) / total) * 100)}%`
+          : '100%';
+
+        if (done) {
+          stage.innerHTML = `
+            <div class="study-done-card">
+              <div style="font-size:48px;">🎉</div>
+              <div style="font-size:20px; font-weight:800;">مرور این مجموعه تمام شد!</div>
+              <div style="font-size:14px; color:var(--text-muted);">
+                ${study.completed > 0
+                  ? `${toPersianDigits(study.completed)} کارت از ${toPersianDigits(total)} کارت را مرور و سطح تسلط آن‌ها را به‌روزرسانی کردید.`
+                  : `هر ${toPersianDigits(total)} کارت این مجموعه مرور شد.`}
+              </div>
+              <div style="display:flex; gap:10px; margin-top:8px;">
+                <button class="btn btn-secondary" id="studyRestartBtn">مرور مجدد</button>
+                <button class="btn btn-primary" id="studyFinishBtn">بازگشت به کارت‌ها</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const card = study.queue[study.index];
+        const grp = state.groups.find(g => g.id === card.groupId) || { name: 'عمومی', color: '#6366f1' };
+        const frontText = study.reverse ? card.back : card.front;
+        const backText = study.reverse ? card.front : card.back;
+
+        stage.innerHTML = `
+          <div class="flip-scene" id="flipScene">
+            <div class="flip-card ${study.flipped ? 'flipped' : ''}" id="flipCard">
+              <div class="flip-face front">
+                <div class="flip-face-head">
+                  <span style="display:inline-flex; align-items:center; gap:6px;">
+                    <span class="group-dot" style="background:${grp.color};"></span>
+                    ${escapeHtml(grp.name)}
+                  </span>
+                  <span>${formatJalali(card.date, false)}</span>
+                </div>
+                <div class="flip-face-content">${escapeHtml(frontText)}</div>
+                <div class="flip-face-foot">برای برگرداندن کارت کلیک یا Space بزنید</div>
+              </div>
+              <div class="flip-face back">
+                <div class="flip-face-head">
+                  <span style="color:var(--accent-text);">${study.reverse ? 'روی کارت' : 'پاسخ'}</span>
+                  <span>تسلط فعلی: ${toPersianDigits(card.mastery || 0)}/۵</span>
+                </div>
+                <div class="flip-face-content">
+                  ${escapeHtml(backText)}
+                  ${card.note ? `<div class="flip-face-note">💡 ${escapeHtml(card.note)}</div>` : ''}
+                </div>
+                <div class="flip-face-foot">میزان تسلط خود را پایین انتخاب کنید</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-controls" id="studyControls">
+            ${renderStudyControlsHtml()}
+          </div>
+        `;
+      }
+
+      function rateCurrentCard(level) {
+        const current = study.queue[study.index];
+        const real = state.cards.find(c => c.id === current.id);
+        const today = getTodayISO();
+        if (real) {
+          real.reviewCount = (real.reviewCount || 0) + 1;
+          if (level === 1) {
+            real.mastery = Math.max(1, (real.mastery || 1) - 1);
+            real.nextReview = today;
+          } else if (level === 2) {
+            real.mastery = Math.min(5, (real.mastery || 0) + 1);
+            real.nextReview = addDaysISO(today, 2);
+          } else {
+            real.mastery = Math.min(5, (real.mastery || 0) + 2);
+            real.nextReview = addDaysISO(today, 5);
+          }
+          current.mastery = real.mastery;
+          current.reviewCount = real.reviewCount;
+          current.nextReview = real.nextReview;
+          saveState();
+        }
+        study.completed += 1;
+        study.index += 1;
+        study.flipped = false;
+        renderStudyStage();
+      }
+
+      // --- Toast ---
+      function showToast(msg, actionLabel = '', onAction = null) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+        if (actionLabel && onAction) {
+          const btn = document.createElement('button');
+          btn.className = 'toast-action';
+          btn.textContent = actionLabel;
+          btn.onclick = () => {
+            onAction();
+            el.remove();
+          };
+          el.appendChild(btn);
+        }
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // --- Event Listeners ---
+      // Mobile Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      function toggleDrawer(open) {
+        sidebar.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        document.getElementById('closeSidebarBtn').style.display = open ? 'grid' : 'none';
+      }
+      document.getElementById('openSidebarBtn').onclick = () => toggleDrawer(true);
+      document.getElementById('mobileGroupsBtn').onclick = () => toggleDrawer(true);
+      document.getElementById('closeSidebarBtn').onclick = () => toggleDrawer(false);
+      backdrop.onclick = () => toggleDrawer(false);
+
+      // Sidebar Delegation
+      document.getElementById('dateNavList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-date-range]');
+        if (!btn) return;
+        filters.dateRange = btn.dataset.dateRange;
+        filters.exactDate = '';
+        toggleDrawer(false);
+        renderAll();
+      });
+
+      document.getElementById('groupNavList').addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-edit-group]');
+        if (editBtn) {
+          e.stopPropagation();
+          openGroupModal(editBtn.dataset.editGroup);
+          return;
+        }
+        const btn = e.target.closest('[data-group-id]');
+        if (!btn) return;
+        filters.groupId = btn.dataset.groupId;
+        toggleDrawer(false);
+        renderAll();
+      });
+
+      document.getElementById('quickGroupPills').addEventListener('click', e => {
+        if (e.target.closest('#quickAddGroupPill')) {
+          openGroupModal();
+          return;
+        }
+        const btn = e.target.closest('[data-quick-group]');
+        if (!btn) return;
+        filters.groupId = btn.dataset.quickGroup;
+        renderAll();
+      });
+
+      document.getElementById('exactDateSelect').addEventListener('change', e => {
+        filters.exactDate = e.target.value;
+        if (filters.exactDate) filters.dateRange = 'all';
+        renderAll();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.settings.sortBy = e.target.value;
+        saveState();
+        renderCards();
+      });
+
+      function resetAllFilters() {
+        filters = { search: '', groupId: 'all', dateRange: 'all', exactDate: '' };
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchKbd.style.display = '';
+        renderAll();
+      }
+
+      document.getElementById('clearFiltersStripBtn').onclick = resetAllFilters;
+
+      document.getElementById('toggleRevealAllBtn').onclick = () => {
+        revealAll = !revealAll;
+        revealedCardIds.clear();
+        collapsedCardIds.clear();
+        renderCards();
+      };
+
+      const cardsContainerObserverTarget = document.getElementById('cardsContainer');
+      if (typeof ResizeObserver !== 'undefined' && cardsContainerObserverTarget) {
+        let masonryResizeRaf = null;
+        const masonryRO = new ResizeObserver(() => {
+          if (masonryResizeRaf) cancelAnimationFrame(masonryResizeRaf);
+          masonryResizeRaf = requestAnimationFrame(() => layoutAllMasonryGrids(false));
+        });
+        masonryRO.observe(cardsContainerObserverTarget);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => layoutAllMasonryGrids(true));
+      }
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960 && sidebar.classList.contains('open')) {
+          toggleDrawer(false);
+        }
+        if (jcal.open) positionJalaliCalendar();
+        layoutAllMasonryGrids(false);
+      });
+
+      // View Mode
+      document.getElementById('viewTimelineBtn').onclick = () => {
+        state.settings.viewMode = 'timeline';
+        saveState();
+        renderAll();
+      };
+      document.getElementById('viewGridBtn').onclick = () => {
+        state.settings.viewMode = 'grid';
+        saveState();
+        renderAll();
+      };
+
+      // Theme
+      document.getElementById('themeToggleBtn').onclick = () => {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      };
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const searchKbd = document.getElementById('searchKbd');
+
+      searchInput.addEventListener('input', () => {
+        filters.search = searchInput.value;
+        searchClearBtn.classList.toggle('visible', !!filters.search);
+        searchKbd.style.display = filters.search ? 'none' : '';
+        renderCards();
+      });
+
+      searchClearBtn.onclick = () => {
+        searchInput.value = '';
+        filters.search = '';
+        searchClearBtn.classList.remove('visible');
+        searchKbd.style.display = '';
+        renderCards();
+        searchInput.focus();
+      };
+
+      // Cards Container Delegation
+      document.getElementById('cardsContainer').addEventListener('click', e => {
+        if (e.target.closest('#emptyAddCardBtn')) {
+          openCardModal();
+          return;
+        }
+        if (e.target.closest('#resetFiltersBtn')) {
+          resetAllFilters();
+          return;
+        }
+        const studyDateBtn = e.target.closest('[data-study-date]');
+        if (studyDateBtn) {
+          const d = studyDateBtn.dataset.studyDate;
+          const cards = getFilteredCards().filter(c => c.date === d);
+          startStudy(cards, `مرور ${formatJalali(d, false)}`);
+          return;
+        }
+        const tagEl = e.target.closest('[data-tag-filter]');
+        if (tagEl) {
+          e.stopPropagation();
+          const tagVal = tagEl.dataset.tagFilter;
+          searchInput.value = tagVal;
+          filters.search = tagVal;
+          searchClearBtn.classList.add('visible');
+          searchKbd.style.display = 'none';
+          renderCards();
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-card]');
+        if (editBtn) {
+          e.stopPropagation();
+          openCardModal(editBtn.dataset.editCard);
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-card]');
+        if (delBtn) {
+          e.stopPropagation();
+          deleteCard(delBtn.dataset.deleteCard);
+          return;
+        }
+        const cardEl = e.target.closest('.card-item');
+        if (cardEl) {
+          const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+          if (sel) return;
+          const cardId = cardEl.dataset.cardId;
+          const isNowRevealed = cardEl.classList.toggle('revealed');
+          if (revealAll) {
+            if (isNowRevealed) collapsedCardIds.delete(cardId);
+            else collapsedCardIds.add(cardId);
+          } else {
+            if (isNowRevealed) revealedCardIds.add(cardId);
+            else revealedCardIds.delete(cardId);
+          }
+        }
+      });
+
+      // Add Card / Group Triggers
+      document.getElementById('addCardBtn').onclick = () => openCardModal();
+      document.getElementById('mobileAddBtn').onclick = () => openCardModal();
+      document.getElementById('addGroupBtn').onclick = () => openGroupModal();
+
+      // Jalali Calendar Trigger, Popover & Quick Date Chips
+      jalaliTriggerEl.addEventListener('click', e => {
+        e.stopPropagation();
+        if (jcal.open) closeJalaliCalendar();
+        else openJalaliCalendar();
+      });
+
+      document.getElementById('jcalPrevMonthBtn').addEventListener('click', () => {
+        jcal.viewMonth -= 1;
+        if (jcal.viewMonth < 1) {
+          jcal.viewMonth = 12;
+          jcal.viewYear -= 1;
+        }
+        renderJalaliCalendar();
+        positionJalaliCalendar();
+      });
+
+      document.getElementById('jcalNextMonthBtn').addEventListener('click', () => {
+        jcal.viewMonth += 1;
+        if (jcal.viewMonth > 12) {
+          jcal.viewMonth = 1;
+          jcal.viewYear += 1;
+        }
+        renderJalaliCalendar();
+        positionJalaliCalendar();
+      });
+
+      document.getElementById('jcalDaysGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jcal-iso]');
+        if (!btn) return;
+        setCardDateISO(btn.dataset.jcalIso);
+        closeJalaliCalendar();
+      });
+
+      document.getElementById('jcalGoTodayBtn').addEventListener('click', () => {
+        setCardDateISO(getTodayISO());
+        closeJalaliCalendar();
+      });
+
+      document.getElementById('jcalCloseBtn').addEventListener('click', closeJalaliCalendar);
+
+      document.addEventListener('mousedown', e => {
+        if (!jcal.open) return;
+        if (jalaliPopoverEl.contains(e.target) || jalaliTriggerEl.contains(e.target)) return;
+        closeJalaliCalendar();
+      });
+
+      document.getElementById('cardModalBody').addEventListener('scroll', () => {
+        if (jcal.open) positionJalaliCalendar();
+      }, { passive: true });
+
+      document.querySelectorAll('[data-quick-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.quickDate;
+          const current = document.getElementById('cardDateInput').value || getTodayISO();
+          if (mode === 'today') {
+            setCardDateISO(getTodayISO());
+          } else if (mode === 'yesterday') {
+            setCardDateISO(addDaysISO(getTodayISO(), -1));
+          } else if (mode === 'prev') {
+            setCardDateISO(addDaysISO(current, -1));
+          } else if (mode === 'next') {
+            setCardDateISO(addDaysISO(current, 1));
+          }
+        });
+      });
+
+      // Card Modal Actions (Swap, Duplicate, Tags, Mastery, Reset, Delete)
+      document.getElementById('swapCardSidesBtn').addEventListener('click', () => {
+        const frontEl = document.getElementById('cardFrontInput');
+        const backEl = document.getElementById('cardBackInput');
+        const tmp = frontEl.value;
+        frontEl.value = backEl.value;
+        backEl.value = tmp;
+        showToast('رو و پشت کارت جابه‌جا شد.');
+      });
+
+      document.getElementById('duplicateCardInModalBtn').addEventListener('click', () => {
+        document.getElementById('cardIdInput').value = '';
+        document.getElementById('cardModalTitle').textContent = 'افزودن کارت جدید (کپی)';
+        document.getElementById('saveCardSubmitBtn').textContent = 'افزودن کارت';
+        document.getElementById('saveAndNextCardBtn').style.display = 'inline-flex';
+        document.getElementById('duplicateCardInModalBtn').style.display = 'none';
+        document.getElementById('deleteCardInModalBtn').style.display = 'none';
+        document.getElementById('editProgressBox').classList.remove('visible');
+        modalMastery = 0;
+        modalReviewCount = 0;
+        document.getElementById('cardFrontInput').focus();
+        showToast('اطلاعات کپی شد؛ در صورت نیاز ویرایش کرده و ذخیره کنید.');
+      });
+
+      document.getElementById('cardTagsInput').addEventListener('input', renderCardTagSuggestions);
+
+      document.getElementById('cardTagSuggestions').addEventListener('click', e => {
+        const chip = e.target.closest('[data-suggest-tag]');
+        if (!chip) return;
+        const tag = chip.dataset.suggestTag;
+        const input = document.getElementById('cardTagsInput');
+        const tags = parseTags(input.value);
+        const idx = tags.findIndex(t => t.toLowerCase() === tag.toLowerCase());
+        if (idx >= 0) {
+          tags.splice(idx, 1);
+        } else {
+          tags.push(tag);
+        }
+        input.value = tags.join('، ');
+        renderCardTagSuggestions();
+      });
+
+      document.getElementById('cardMasteryPicker').addEventListener('click', e => {
+        const btn = e.target.closest('[data-mastery-level]');
+        if (!btn) return;
+        modalMastery = Number(btn.dataset.masteryLevel);
+        renderCardMasteryPicker();
+      });
+
+      document.getElementById('resetCardProgressBtn').addEventListener('click', () => {
+        modalMastery = 0;
+        modalReviewCount = 0;
+        updateEditReviewCountLabel();
+        renderCardMasteryPicker();
+        populateNextReviewSelect(getTodayISO());
+        showToast('پیشرفت کارت بازنشانی شد (برای اعمال ذخیره کنید).');
+      });
+
+      document.getElementById('deleteCardInModalBtn').addEventListener('click', () => {
+        const id = document.getElementById('cardIdInput').value;
+        if (!id) return;
+        closeModal('cardModal');
+        deleteCard(id);
+      });
+
+      // Inline Group Creator inside Card Modal
+      const inlineGroupCreator = document.getElementById('inlineGroupCreator');
+      const inlineGroupNameInput = document.getElementById('inlineGroupNameInput');
+      const inlineAddGroupToggleBtn = document.getElementById('inlineAddGroupToggleBtn');
+
+      inlineAddGroupToggleBtn.addEventListener('click', () => {
+        const isOpen = inlineGroupCreator.classList.toggle('open');
+        inlineAddGroupToggleBtn.classList.toggle('active', isOpen);
+        if (isOpen) {
+          inlineGroupColor = GROUP_COLORS[state.groups.length % GROUP_COLORS.length];
+          renderInlineGroupSwatches();
+          setTimeout(() => inlineGroupNameInput.focus(), 40);
+        }
+      });
+
+      document.getElementById('inlineGroupColorSwatches').addEventListener('click', e => {
+        const sw = e.target.closest('[data-inline-color]');
+        if (!sw) return;
+        inlineGroupColor = sw.dataset.inlineColor;
+        renderInlineGroupSwatches();
+      });
+
+      function createInlineGroup() {
+        const name = inlineGroupNameInput.value.trim();
+        if (!name) {
+          inlineGroupNameInput.focus();
+          showToast('نام گروه را وارد کنید.');
+          return;
+        }
+        const existing = state.groups.find(g => g.name.trim().toLowerCase() === name.toLowerCase());
+        if (existing) {
+          populateCardGroupSelect(existing.id);
+          inlineGroupCreator.classList.remove('open');
+          inlineAddGroupToggleBtn.classList.remove('active');
+          inlineGroupNameInput.value = '';
+          showToast(`گروه «${existing.name}» از قبل وجود داشت و انتخاب شد.`);
+          return;
+        }
+        const newGrp = { id: 'grp_' + uid(), name, color: inlineGroupColor };
+        state.groups.push(newGrp);
+        saveState();
+        populateCardGroupSelect(newGrp.id);
+        renderSidebar();
+        renderQuickGroupPills();
+        inlineGroupCreator.classList.remove('open');
+        inlineAddGroupToggleBtn.classList.remove('active');
+        inlineGroupNameInput.value = '';
+        showToast(`گروه «${name}» ساخته و انتخاب شد.`);
+      }
+
+      document.getElementById('inlineGroupSaveBtn').addEventListener('click', createInlineGroup);
+      inlineGroupNameInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          createInlineGroup();
+        }
+      });
+
+      function markCardJustSaved(cardId) {
+        justSavedCardId = cardId;
+        if (justSavedTimer) clearTimeout(justSavedTimer);
+        justSavedTimer = setTimeout(() => {
+          justSavedCardId = null;
+          const el = document.querySelector(`[data-card-id="${cardId}"]`);
+          if (el) el.classList.remove('just-saved');
+        }, 1700);
+      }
+
+      function saveCardFromForm(keepOpenForNext = false) {
+        const id = document.getElementById('cardIdInput').value;
+        const frontEl = document.getElementById('cardFrontInput');
+        const backEl = document.getElementById('cardBackInput');
+        const front = frontEl.value.trim();
+        const back = backEl.value.trim();
+        const note = document.getElementById('cardNoteInput').value.trim();
+        const groupId = document.getElementById('cardGroupInput').value || (state.groups[0] && state.groups[0].id) || 'grp_general';
+        const date = document.getElementById('cardDateInput').value || getTodayISO();
+        const tags = parseTags(document.getElementById('cardTagsInput').value);
+
+        if (!front) {
+          frontEl.focus();
+          showToast('لطفاً متن روی کارت را وارد کنید.');
+          return;
+        }
+        if (!back) {
+          backEl.focus();
+          showToast('لطفاً متن پشت کارت را وارد کنید.');
+          return;
+        }
+
+        if (id) {
+          const card = state.cards.find(c => c.id === id);
+          if (card) {
+            const nextReview = document.getElementById('cardNextReviewSelect').value || card.nextReview || date;
+            Object.assign(card, {
+              front,
+              back,
+              note,
+              groupId,
+              date,
+              tags,
+              mastery: modalMastery,
+              reviewCount: modalReviewCount,
+              nextReview
+            });
+            markCardJustSaved(card.id);
+
+            if (study.active) {
+              const qItem = study.queue.find(c => c.id === id);
+              if (qItem) {
+                Object.assign(qItem, { ...card });
+                renderStudyStage();
+              }
+            }
+          }
+          showToast('تغییرات کارت ذخیره شد.');
+        } else {
+          const newId = uid();
+          state.cards.unshift({
+            id: newId,
+            front,
+            back,
+            note,
+            groupId,
+            date,
+            tags,
+            mastery: 0,
+            reviewCount: 0,
+            nextReview: date,
+            createdAt: Date.now()
+          });
+          markCardJustSaved(newId);
+          showToast(keepOpenForNext ? 'کارت ذخیره شد. کارت بعدی را وارد کنید.' : 'کارت جدید ذخیره شد.');
+        }
+
+        saveState();
+        renderAll();
+
+        if (keepOpenForNext && !id) {
+          frontEl.value = '';
+          backEl.value = '';
+          document.getElementById('cardNoteInput').value = '';
+          document.getElementById('cardTagsInput').value = '';
+          document.getElementById('cardGroupInput').value = groupId;
+          document.getElementById('cardDateInput').value = date;
+          updateCardDatePreview();
+          renderCardTagSuggestions();
+          frontEl.focus();
+        } else {
+          closeModal('cardModal');
+        }
+      }
+
+      // Card Form Submit & Save-and-Next
+      document.getElementById('cardForm').addEventListener('submit', e => {
+        e.preventDefault();
+        saveCardFromForm(false);
+      });
+      document.getElementById('saveAndNextCardBtn').addEventListener('click', () => {
+        saveCardFromForm(true);
+      });
+
+      // Group Form & Swatches
+      document.getElementById('groupColorSwatches').addEventListener('click', e => {
+        const sw = e.target.closest('[data-color]');
+        if (!sw) return;
+        selectedGroupColor = sw.dataset.color;
+        renderColorSwatches();
+      });
+
+      document.getElementById('groupForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('groupIdInput').value;
+        const name = document.getElementById('groupNameInput').value.trim();
+        if (!name) {
+          document.getElementById('groupNameInput').focus();
+          showToast('لطفاً نام گروه را وارد کنید.');
+          return;
+        }
+
+        if (id) {
+          const grp = state.groups.find(g => g.id === id);
+          if (grp) {
+            grp.name = name;
+            grp.color = selectedGroupColor;
+          }
+          showToast('گروه به‌روزرسانی شد.');
+        } else {
+          const newGrp = { id: 'grp_' + uid(), name, color: selectedGroupColor };
+          state.groups.push(newGrp);
+          showToast('گروه جدید ساخته شد.');
+        }
+        saveState();
+        closeModal('groupModal');
+        renderAll();
+      });
+
+      document.getElementById('deleteGroupInModalBtn').onclick = () => {
+        const id = document.getElementById('groupIdInput').value;
+        if (!id || state.groups.length <= 1) return;
+        const grp = state.groups.find(g => g.id === id);
+        const fallback = state.groups.find(g => g.id !== id);
+        const affectedCount = state.cards.filter(c => c.groupId === id).length;
+        const confirmMsg = affectedCount > 0
+          ? `آیا از حذف گروه «${grp ? grp.name : ''}» مطمئن هستید؟ ${toPersianDigits(affectedCount)} کارت این گروه به «${fallback.name}» منتقل می‌شوند.`
+          : `آیا از حذف گروه «${grp ? grp.name : ''}» مطمئن هستید؟`;
+        if (!confirm(confirmMsg)) return;
+        state.cards.forEach(c => {
+          if (c.groupId === id) c.groupId = fallback.id;
+        });
+        state.groups = state.groups.filter(g => g.id !== id);
+        if (filters.groupId === id) filters.groupId = 'all';
+        saveState();
+        closeModal('groupModal');
+        renderAll();
+        showToast(`گروه حذف شد و کارت‌ها به «${fallback.name}» منتقل شدند.`);
+      };
+
+      // Modal Close Handlers (with drag-to-select protection)
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        let mouseDownOnBackdrop = false;
+        bd.addEventListener('mousedown', e => {
+          mouseDownOnBackdrop = (e.target === bd);
+        });
+        bd.addEventListener('click', e => {
+          if (e.target === bd && mouseDownOnBackdrop) {
+            closeModal(bd.id);
+          }
+          mouseDownOnBackdrop = false;
+        });
+      });
+
+      // Backup Modal
+      document.getElementById('backupBtn').onclick = () => openModal('backupModal');
+
+      document.getElementById('exportJsonBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `flashcards-backup-${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('فایل پشتیبان دانلود شد.');
+      };
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!Array.isArray(data.cards) || !Array.isArray(data.groups)) {
+              throw new Error('فرمت فایل نامعتبر است.');
+            }
+            state.cards = data.cards;
+            state.groups = data.groups.length ? data.groups : [{ id: 'grp_general', name: 'عمومی', color: '#6366f1' }];
+            if (data.settings) {
+              state.settings = {
+                theme: data.settings.theme || state.settings.theme || 'light',
+                viewMode: data.settings.viewMode || 'timeline',
+                sortBy: data.settings.sortBy || 'newest'
+              };
+            }
+            revealedCardIds.clear();
+            collapsedCardIds.clear();
+            saveState();
+            closeModal('backupModal');
+            renderAll();
+            showToast('داده‌ها با موفقیت بازیابی شدند.');
+          } catch (err) {
+            alert('خطا در خواندن فایل JSON: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('clearAllDataBtn').onclick = () => {
+        if (!confirm('آیا مطمئن هستید که می‌خواهید تمام کارت‌ها و گروه‌ها را پاک کنید؟')) return;
+        state.cards = [];
+        state.groups = [{ id: 'grp_general', name: 'عمومی', color: '#6366f1' }];
+        filters = { search: '', groupId: 'all', dateRange: 'all', exactDate: '' };
+        saveState();
+        closeModal('backupModal');
+        renderAll();
+        showToast('تمام داده‌ها پاک شدند.');
+      };
+
+      // Study Triggers & Stage Events
+      document.getElementById('startStudyBtn').onclick = () => startStudy(getFilteredCards(), 'مرور کارت‌های فیلترشده');
+      document.getElementById('mobileStudyBtn').onclick = () => {
+        const list = getFilteredCards();
+        if (!list.length) showToast('کارتی برای مرور وجود ندارد.');
+        else startStudy(list, 'مرور کارت‌ها');
+      };
+      document.getElementById('exitStudyBtn').onclick = exitStudy;
+
+      document.getElementById('editStudyCardBtn').onclick = () => {
+        if (!study.active || study.index >= study.queue.length) return;
+        openCardModal(study.queue[study.index].id);
+      };
+
+      document.getElementById('shuffleStudyBtn').onclick = () => {
+        for (let i = study.queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [study.queue[i], study.queue[j]] = [study.queue[j], study.queue[i]];
+        }
+        study.index = 0;
+        study.flipped = false;
+        renderStudyStage();
+        showToast('کارت‌ها بر زده شدند.');
+      };
+
+      document.getElementById('reverseStudyBtn').onclick = () => {
+        study.reverse = !study.reverse;
+        study.flipped = false;
+        renderStudyStage();
+        showToast(study.reverse ? 'حالت معکوس فعال شد' : 'حالت عادی فعال شد');
+      };
+
+      document.getElementById('studyStage').addEventListener('click', e => {
+        if (e.target.closest('#flipScene') || e.target.closest('#flipActionBtn')) {
+          const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+          if (sel && e.target.closest('#flipScene')) return;
+          toggleStudyFlip();
+          return;
+        }
+        const rateBtn = e.target.closest('[data-rate]');
+        if (rateBtn) {
+          rateCurrentCard(Number(rateBtn.dataset.rate));
+          return;
+        }
+        if (e.target.closest('#prevStudyBtn') && study.index > 0) {
+          study.index -= 1;
+          study.flipped = false;
+          renderStudyStage();
+          return;
+        }
+        if (e.target.closest('#nextStudyBtn')) {
+          study.index += 1;
+          study.flipped = false;
+          renderStudyStage();
+          return;
+        }
+        if (e.target.closest('#studyRestartBtn')) {
+          study.index = 0;
+          study.completed = 0;
+          study.flipped = false;
+          renderStudyStage();
+          return;
+        }
+        if (e.target.closest('#studyFinishBtn')) {
+          exitStudy();
+        }
+      });
+
+      // Touch swipe in Study Mode
+      let touchStartX = 0;
+      document.getElementById('studyStage').addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      document.getElementById('studyStage').addEventListener('touchend', e => {
+        if (!study.active || study.index >= study.queue.length) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 65) {
+          if (dx < 0) {
+            study.index += 1;
+          } else if (study.index > 0) {
+            study.index -= 1;
+          }
+          study.flipped = false;
+          renderStudyStage();
+        }
+      }, { passive: true });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', e => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+        const cardModalOpen = document.getElementById('cardModal').classList.contains('open');
+        const isAnyModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+
+        // Ctrl+Enter (or Cmd+Enter) inside Card Modal saves quickly
+        if (cardModalOpen && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          const isEditing = Boolean(document.getElementById('cardIdInput').value);
+          saveCardFromForm(e.shiftKey && !isEditing);
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (jcal.open) {
+            closeJalaliCalendar();
+            return;
+          }
+          if (isAnyModalOpen) {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+            return;
+          }
+          if (study.active) {
+            exitStudy();
+            return;
+          }
+          return;
+        }
+
+        if (e.key === '/' && !isTyping && !study.active && !isAnyModalOpen) {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+
+        if (study.active && study.index < study.queue.length && !isTyping && !isAnyModalOpen) {
+          const persianRateMap = { '1': 1, '۱': 1, '2': 2, '۲': 2, '3': 3, '۳': 3 };
+          if (e.code === 'Space') {
+            e.preventDefault();
+            toggleStudyFlip();
+          } else if (e.key === 'e' || e.key === 'E' || e.key === 'ث') {
+            e.preventDefault();
+            openCardModal(study.queue[study.index].id);
+          } else if (study.flipped && persianRateMap[e.key]) {
+            rateCurrentCard(persianRateMap[e.key]);
+          } else if (e.key === 'ArrowLeft') {
+            study.index += 1;
+            study.flipped = false;
+            renderStudyStage();
+          } else if (e.key === 'ArrowRight' && study.index > 0) {
+            study.index -= 1;
+            study.flipped = false;
+            renderStudyStage();
+          }
+        }
+      });
+
+      // --- PWA Install & Service Worker ---
+      let deferredInstallPrompt = null;
+      const installAppBtn = document.getElementById('installAppBtn');
+      const sidebarInstallBtn = document.getElementById('sidebarInstallBtn');
+      const installPromptReadyBox = document.getElementById('installPromptReadyBox');
+      const installFileProtocolNotice = document.getElementById('installFileProtocolNotice');
+      const installIosGuide = document.getElementById('installIosGuide');
+      const installManualGuide = document.getElementById('installManualGuide');
+
+      function isStandalonePWA() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+          || window.navigator.standalone === true;
+      }
+
+      function isIosDevice() {
+        const ua = window.navigator.userAgent || '';
+        return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function updateInstallUI() {
+        const installed = isStandalonePWA();
+        if (installAppBtn) installAppBtn.classList.toggle('is-installed', installed);
+        if (sidebarInstallBtn) sidebarInstallBtn.classList.toggle('is-installed', installed);
+        if (installPromptReadyBox) installPromptReadyBox.style.display = deferredInstallPrompt ? 'flex' : 'none';
+        if (installFileProtocolNotice) installFileProtocolNotice.style.display = location.protocol === 'file:' ? 'block' : 'none';
+        const ios = isIosDevice();
+        if (installIosGuide) installIosGuide.style.display = ios ? 'block' : 'none';
+        if (installManualGuide) installManualGuide.style.display = ios ? 'none' : 'block';
+      }
+
+      async function triggerAppInstall(fromModal = false) {
+        if (isStandalonePWA()) {
+          showToast('اپلیکیشن هم‌اکنون نصب و در حال اجراست.');
+          return;
+        }
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            updateInstallUI();
+            if (choice && choice.outcome === 'accepted') {
+              closeModal('installModal');
+              showToast('نصب اپلیکیشن با موفقیت آغاز شد.');
+            }
+            return;
+          } catch (_) {}
+        }
+        if (!fromModal) {
+          updateInstallUI();
+          toggleDrawer(false);
+          openModal('installModal');
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        closeModal('installModal');
+        showToast('فلش‌کارت هوشمند با موفقیت روی دستگاه نصب شد.');
+      });
+
+      if (installAppBtn) installAppBtn.onclick = () => triggerAppInstall(false);
+      if (sidebarInstallBtn) sidebarInstallBtn.onclick = () => triggerAppInstall(false);
+      const installModalTriggerBtn = document.getElementById('installModalTriggerBtn');
+      if (installModalTriggerBtn) installModalTriggerBtn.onclick = () => triggerAppInstall(true);
+
+      updateInstallUI();
+
+      // Register Service Worker only on secure origins (HTTPS or localhost)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Init
+      renderAll();
+
+      // Handle PWA manifest shortcuts (?action=new | ?action=study)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const action = params.get('action');
+        if (action === 'new') {
+          openCardModal();
+        } else if (action === 'study') {
+          const list = getFilteredCards();
+          if (list.length) startStudy(list, 'مرور هوشمند');
+        }
+        if (action && window.history && window.history.replaceState) {
+          params.delete('action');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
