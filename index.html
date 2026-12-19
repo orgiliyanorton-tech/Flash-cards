@@ -2083,27 +2083,199 @@
       z-index: 230;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
     }
 
     .toast {
-      background: var(--text);
-      color: var(--bg);
-      padding: 11px 16px;
-      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      pointer-events: auto;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
       font-size: 13px;
-      font-weight: 600;
       box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
-      gap: 12px;
-      animation: slideUp 0.22s ease;
+      gap: 11px;
+      animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast.is-leaving {
+      animation: toastOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .toast.toast-danger {
+      border-color: color-mix(in srgb, var(--danger) 30%, var(--border));
+    }
+
+    .toast.toast-danger .toast-icon {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .toast-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toast-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .toast-desc {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .toast-action {
-      color: #a5b4fc;
-      font-weight: 800;
-      text-decoration: underline;
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .toast-action:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .toast-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .toast-close:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .toast.toast-confirm {
+      align-items: flex-start;
+      padding: 13px 14px 14px;
+    }
+
+    .toast-confirm-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-btn {
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .toast-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toast-btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--danger) 30%, transparent);
+    }
+
+    .toast-btn-danger:hover {
+      filter: brightness(0.92);
+    }
+
+    .toast-btn-cancel {
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .toast-btn-cancel:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .toast-progress {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 2.5px;
+      background: var(--accent);
+      opacity: 0.45;
+      transform-origin: right center;
+      animation: toastProgress linear forwards;
+    }
+
+    .toast.toast-danger .toast-progress {
+      background: var(--danger);
+      opacity: 0.6;
+    }
+
+    .toast:hover .toast-progress {
+      animation-play-state: paused;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.97); }
+    }
+
+    @keyframes toastProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
     }
 
     @keyframes fadeIn {
@@ -2152,23 +2324,6 @@
 
     .is-installed {
       display: none !important;
-    }
-
-    .sidebar-credit {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding: 4px 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      line-height: 1.5;
-    }
-
-    .sidebar-credit strong {
-      color: var(--text-secondary);
-      font-weight: 700;
     }
 
     .app-footer {
@@ -2369,6 +2524,7 @@
         bottom: calc(80px + env(safe-area-inset-bottom));
         left: 14px;
         right: 14px;
+        width: auto;
       }
 
       .card-action-btn {
@@ -2574,7 +2730,6 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line><polyline points="9 10 12 13 15 10"></polyline><line x1="12" y1="7" x2="12" y2="13"></line></svg>
         نصب روی گوشی (اپلیکیشن)
       </button>
-
     </aside>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -4081,6 +4236,21 @@
         `).join('');
       }
 
+      function confirmDeleteCard(cardId, onConfirmed = null) {
+        const card = state.cards.find(c => c.id === cardId);
+        if (!card) return;
+        showConfirmToast({
+          msg: 'از حذف این کارت مطمئن هستی؟',
+          desc: 'بعد از حذف هم تا چند ثانیه امکان بازگردانی داری.',
+          confirmLabel: 'حذف کارت',
+          cancelLabel: 'انصراف',
+          onConfirm: () => {
+            if (typeof onConfirmed === 'function') onConfirmed();
+            deleteCard(cardId);
+          }
+        });
+      }
+
       function deleteCard(cardId) {
         const idx = state.cards.findIndex(c => c.id === cardId);
         if (idx === -1) return;
@@ -4290,23 +4460,144 @@
       }
 
       // --- Toast ---
-      function showToast(msg, actionLabel = '', onAction = null) {
+      function attachToastTimer(el, duration) {
+        let remaining = duration;
+        let startTime = Date.now();
+        let dismissed = false;
+        let timer = null;
+
+        const dismiss = () => {
+          if (dismissed) return;
+          dismissed = true;
+          clearTimeout(timer);
+          el.classList.add('is-leaving');
+          setTimeout(() => el.remove(), 210);
+        };
+
+        const start = () => {
+          startTime = Date.now();
+          timer = setTimeout(dismiss, remaining);
+        };
+
+        const pause = () => {
+          if (dismissed) return;
+          clearTimeout(timer);
+          remaining = Math.max(200, remaining - (Date.now() - startTime));
+        };
+
+        el.addEventListener('mouseenter', pause);
+        el.addEventListener('mouseleave', start);
+        start();
+        return dismiss;
+      }
+
+      function showToast(msg, actionLabel = '', onAction = null, duration = 4200) {
         const wrap = document.getElementById('toastWrap');
         const el = document.createElement('div');
         el.className = 'toast';
-        el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+        el.setAttribute('role', 'status');
+        el.innerHTML = `
+          <div class="toast-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
+          <div class="toast-body">
+            <div class="toast-title">${escapeHtml(msg)}</div>
+          </div>
+        `;
+
+        const dismiss = attachToastTimer(el, duration);
+
         if (actionLabel && onAction) {
           const btn = document.createElement('button');
+          btn.type = 'button';
           btn.className = 'toast-action';
           btn.textContent = actionLabel;
           btn.onclick = () => {
             onAction();
-            el.remove();
+            dismiss();
           };
           el.appendChild(btn);
         }
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'toast-close';
+        closeBtn.setAttribute('aria-label', 'بستن اعلان');
+        closeBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+        closeBtn.onclick = dismiss;
+        el.appendChild(closeBtn);
+
+        const progress = document.createElement('div');
+        progress.className = 'toast-progress';
+        progress.style.animationDuration = `${duration}ms`;
+        el.appendChild(progress);
+
         wrap.appendChild(el);
-        setTimeout(() => el.remove(), 4200);
+      }
+
+      function showConfirmToast({
+        msg,
+        desc = '',
+        confirmLabel = 'حذف کارت',
+        cancelLabel = 'انصراف',
+        onConfirm = null,
+        duration = 7000
+      }) {
+        const wrap = document.getElementById('toastWrap');
+        wrap.querySelectorAll('.toast-confirm').forEach(node => node.remove());
+
+        const el = document.createElement('div');
+        el.className = 'toast toast-confirm toast-danger';
+        el.setAttribute('role', 'alertdialog');
+        el.innerHTML = `
+          <div class="toast-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </div>
+        `;
+
+        const content = document.createElement('div');
+        content.className = 'toast-confirm-content';
+
+        const body = document.createElement('div');
+        body.className = 'toast-body';
+        body.innerHTML = `
+          <div class="toast-title">${escapeHtml(msg)}</div>
+          ${desc ? `<div class="toast-desc">${escapeHtml(desc)}</div>` : ''}
+        `;
+
+        const actions = document.createElement('div');
+        actions.className = 'toast-actions';
+
+        const confirmBtn = document.createElement('button');
+        confirmBtn.type = 'button';
+        confirmBtn.className = 'toast-btn toast-btn-danger';
+        confirmBtn.textContent = confirmLabel;
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'toast-btn toast-btn-cancel';
+        cancelBtn.textContent = cancelLabel;
+
+        const dismiss = attachToastTimer(el, duration);
+
+        confirmBtn.onclick = () => {
+          dismiss();
+          if (typeof onConfirm === 'function') onConfirm();
+        };
+        cancelBtn.onclick = dismiss;
+
+        actions.appendChild(confirmBtn);
+        actions.appendChild(cancelBtn);
+        content.appendChild(body);
+        content.appendChild(actions);
+        el.appendChild(content);
+
+        const progress = document.createElement('div');
+        progress.className = 'toast-progress';
+        progress.style.animationDuration = `${duration}ms`;
+        el.appendChild(progress);
+
+        wrap.appendChild(el);
       }
 
       function escapeHtml(str) {
@@ -4502,7 +4793,7 @@
         const delBtn = e.target.closest('[data-delete-card]');
         if (delBtn) {
           e.stopPropagation();
-          deleteCard(delBtn.dataset.deleteCard);
+          confirmDeleteCard(delBtn.dataset.deleteCard);
           return;
         }
         const cardEl = e.target.closest('.card-item');
@@ -4684,8 +4975,7 @@
       document.getElementById('deleteCardInModalBtn').addEventListener('click', () => {
         const id = document.getElementById('cardIdInput').value;
         if (!id) return;
-        closeModal('cardModal');
-        deleteCard(id);
+        confirmDeleteCard(id, () => closeModal('cardModal'));
       });
 
       // Inline Group Creator inside Card Modal
