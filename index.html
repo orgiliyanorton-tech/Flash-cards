@@ -701,6 +701,103 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    /* Inline Jalali Exact-Date Filter Trigger */
+    .date-filter-wrap {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      max-width: 215px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .date-filter-wrap:hover {
+      border-color: var(--border-strong);
+    }
+
+    .date-filter-wrap.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .date-filter-wrap.has-value {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .date-filter-trigger {
+      height: 100%;
+      flex: 1;
+      min-width: 0;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      text-align: right;
+    }
+
+    .date-filter-wrap.has-value .date-filter-trigger {
+      color: var(--accent-text);
+    }
+
+    .date-filter-trigger-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .date-filter-trigger-main svg {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .date-filter-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .date-filter-chevron {
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: transform var(--transition);
+    }
+
+    .date-filter-wrap.open .date-filter-chevron {
+      transform: rotate(180deg);
+    }
+
+    .date-filter-wrap.has-value .date-filter-chevron {
+      display: none;
+    }
+
+    .date-filter-clear {
+      width: 28px;
+      height: 100%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      border-right: 1px solid rgba(99, 102, 241, 0.22);
+      transition: background var(--transition);
+    }
+
+    .date-filter-clear:hover {
+      background: rgba(99, 102, 241, 0.14);
+    }
+
     .segmented {
       display: inline-flex;
       background: var(--surface);
@@ -1511,6 +1608,7 @@
     }
 
     .jcal-day {
+      position: relative;
       height: 32px;
       border-radius: 9px;
       font-size: 12.5px;
@@ -1518,7 +1616,7 @@
       color: var(--text);
       display: grid;
       place-items: center;
-      transition: background var(--transition), color var(--transition);
+      transition: background var(--transition), color var(--transition), opacity var(--transition);
     }
 
     .jcal-day:hover:not(:disabled) {
@@ -1536,9 +1634,66 @@
       font-weight: 800;
     }
 
+    .jcal-day.has-cards {
+      font-weight: 700;
+    }
+
+    .jcal-day.has-cards::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .jcal-day.selected.has-cards::after {
+      background: #fff;
+    }
+
+    .jcal-day.no-cards {
+      color: var(--text-muted);
+      opacity: 0.52;
+    }
+
+    .jcal-day.no-cards:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
     .jcal-day:disabled {
       cursor: default;
       pointer-events: none;
+    }
+
+    .jcal-filter-hint {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 2px 2px 0;
+    }
+
+    .jcal-filter-hint.visible {
+      display: flex;
+    }
+
+    .jcal-filter-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .jcal-filter-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--accent);
+      display: inline-block;
     }
 
     .jcal-footer {
@@ -2268,11 +2423,15 @@
         grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
-      .subbar-right .date-picker-inline {
+      .subbar-right .date-picker-inline,
+      .subbar-right .date-filter-wrap {
         max-width: none;
         width: 100%;
         min-width: 0;
         height: 36px;
+        font-size: 12px;
+      }
+      .subbar-right .date-filter-trigger {
         font-size: 12px;
       }
       .subbar-right .segmented {
@@ -2416,7 +2575,6 @@
         نصب روی گوشی (اپلیکیشن)
       </button>
 
- 
     </aside>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -2475,9 +2633,16 @@
           </div>
 
           <div class="subbar-right">
-            <select class="date-picker-inline" id="exactDateSelect" title="فیلتر بر اساس تاریخ دقیق">
-              <option value="">همه تاریخ‌ها (دقیق)</option>
-            </select>
+            <div class="date-filter-wrap" id="exactDateFilterWrap">
+              <button type="button" class="date-filter-trigger" id="exactDateFilterTrigger" aria-haspopup="dialog" aria-expanded="false" title="فیلتر بر اساس تاریخ دقیق (تقویم شمسی)">
+                <span class="date-filter-trigger-main">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span class="date-filter-trigger-text" id="exactDateFilterText">فیلتر تاریخ دقیق</span>
+                </span>
+                <svg class="date-filter-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <button type="button" class="date-filter-clear" id="exactDateClearBtn" title="پاک کردن فیلتر تاریخ" aria-label="پاک کردن فیلتر تاریخ" style="display:none;">✕</button>
+            </div>
 
             <select class="date-picker-inline" id="sortSelect" title="مرتب‌سازی کارت‌ها">
               <option value="newest">جدیدترین</option>
@@ -2650,8 +2815,15 @@
       <span class="jcal-weekday">ج</span>
     </div>
     <div class="jcal-days" id="jcalDaysGrid"></div>
+    <div class="jcal-filter-hint" id="jcalFilterHint">
+      <span class="jcal-filter-legend"><span class="jcal-filter-dot"></span>روز دارای کارت</span>
+      <span id="jcalMonthCount"></span>
+    </div>
     <div class="jcal-footer">
-      <button type="button" class="quick-date-chip" id="jcalGoTodayBtn">برو به امروز</button>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <button type="button" class="quick-date-chip" id="jcalGoTodayBtn">امروز</button>
+        <button type="button" class="quick-date-chip" id="jcalClearFilterBtn" style="display:none;">همه تاریخ‌ها</button>
+      </div>
       <button type="button" class="quick-date-chip" id="jcalCloseBtn">بستن</button>
     </div>
   </div>
@@ -2722,7 +2894,7 @@
       </div>
       <div class="modal-body">
         <div class="install-notice" id="installFileProtocolNotice" style="display:none;">
-          در حال حاضر فایل را به صورت مستقیم از حافظه (<code>file://</code>) باز کرده‌اید. برای فعال شدن نصب مستقیم PWA و کارکرد آفلاین، کل پوشه پروژه (شامل <code>flashcards.html</code>، <code>manifest.json</code>، <code>sw.js</code> و پوشه <code>icons</code>) را روی یک هاست با <strong>HTTPS</strong> آپلود کنید.
+          در حال حاضر فایل را به صورت مستقیم از حافظه (<code>file://</code>) باز کرده‌اید. برای فعال شدن نصب مستقیم PWA و کارکرد آفلاین، کل پوشه پروژه (شامل <code>index.html</code>، <code>manifest.json</code>، <code>sw.js</code> و پوشه <code>icons</code>) را روی یک هاست با <strong>HTTPS</strong> آپلود کنید.
         </div>
 
         <div class="install-ready-box" id="installPromptReadyBox" style="display:none;">
@@ -3088,6 +3260,8 @@
       // Jalali Calendar Popover State
       const jcal = {
         open: false,
+        mode: 'card', // 'card' | 'filter'
+        triggerEl: null,
         viewYear: 1405,
         viewMonth: 9
       };
@@ -3215,9 +3389,6 @@
       // --- Rendering ---
       function renderAll() {
         applyTheme();
-        if (filters.exactDate && !state.cards.some(c => c.date === filters.exactDate)) {
-          filters.exactDate = '';
-        }
         renderSidebar();
         renderQuickGroupPills();
         renderExactDateSelect();
@@ -3316,16 +3487,22 @@
       }
 
       function renderExactDateSelect() {
-        const select = document.getElementById('exactDateSelect');
-        const dates = [...new Set(state.cards.map(c => c.date))].sort((a, b) => b.localeCompare(a));
-        const options = ['<option value="">فیلتر تاریخ دقیق...</option>'].concat(
-          dates.map(d => {
-            const rel = getRelativeDateLabel(d);
-            const label = rel ? `${rel} — ${formatJalali(d, false)}` : formatJalali(d, false);
-            return `<option value="${d}" ${filters.exactDate === d ? 'selected' : ''}>${label}</option>`;
-          })
-        );
-        select.innerHTML = options.join('');
+        const wrap = document.getElementById('exactDateFilterWrap');
+        const textEl = document.getElementById('exactDateFilterText');
+        const clearBtn = document.getElementById('exactDateClearBtn');
+        if (!wrap || !textEl || !clearBtn) return;
+
+        if (filters.exactDate) {
+          const rel = getRelativeDateLabel(filters.exactDate);
+          const formatted = formatJalali(filters.exactDate, false);
+          textEl.textContent = rel ? `${rel} (${formatted})` : formatted;
+          wrap.classList.add('has-value');
+          clearBtn.style.display = 'grid';
+        } else {
+          textEl.textContent = 'فیلتر تاریخ دقیق';
+          wrap.classList.remove('has-value');
+          clearBtn.style.display = 'none';
+        }
       }
 
       function renderViewToggle() {
@@ -3539,12 +3716,15 @@
       // --- Jalali Calendar Popover ---
       const jalaliPopoverEl = document.getElementById('jalaliCalendarPopover');
       const jalaliTriggerEl = document.getElementById('jalaliDateTrigger');
+      const exactDateFilterWrapEl = document.getElementById('exactDateFilterWrap');
+      const exactDateFilterTriggerEl = document.getElementById('exactDateFilterTrigger');
 
       function positionJalaliCalendar() {
         if (!jcal.open) return;
-        const rect = jalaliTriggerEl.getBoundingClientRect();
+        const anchorEl = jcal.triggerEl || jalaliTriggerEl;
+        const rect = anchorEl.getBoundingClientRect();
         const popW = jalaliPopoverEl.offsetWidth || 284;
-        const popH = jalaliPopoverEl.offsetHeight || 310;
+        const popH = jalaliPopoverEl.offsetHeight || 320;
         const margin = 8;
 
         let left = rect.right - popW;
@@ -3565,18 +3745,31 @@
       }
 
       function renderJalaliCalendar() {
-        const selectedIso = document.getElementById('cardDateInput').value || getTodayISO();
+        const isFilterMode = jcal.mode === 'filter';
+        const selectedIso = isFilterMode
+          ? (filters.exactDate || '')
+          : (document.getElementById('cardDateInput').value || getTodayISO());
         const todayIso = getTodayISO();
         const jy = jcal.viewYear;
         const jm = jcal.viewMonth;
 
         document.getElementById('jcalTitle').textContent = `${JALALI_MONTHS[jm - 1]} ${toPersianDigits(jy)}`;
 
+        let cardCountsByDate = null;
+        if (isFilterMode) {
+          cardCountsByDate = new Map();
+          for (const c of state.cards) {
+            if (!c.date) continue;
+            cardCountsByDate.set(c.date, (cardCountsByDate.get(c.date) || 0) + 1);
+          }
+        }
+
         const firstGreg = jalaliToGregorian(jy, jm, 1);
         const firstJsDay = new Date(firstGreg.gy, firstGreg.gm - 1, firstGreg.gd, 12, 0, 0).getDay();
         const startOffset = (firstJsDay + 1) % 7; // Saturday = 0 .. Friday = 6
         const daysInMonth = jalaliMonthLength(jy, jm);
 
+        let monthCardDays = 0;
         let html = '';
         for (let i = 0; i < startOffset; i++) {
           html += `<button type="button" class="jcal-day" disabled aria-hidden="true"></button>`;
@@ -3585,23 +3778,63 @@
           const iso = jalaliToISO(jy, jm, day);
           const classes = ['jcal-day'];
           if (iso === todayIso) classes.push('today');
-          if (iso === selectedIso) classes.push('selected');
-          html += `<button type="button" class="${classes.join(' ')}" data-jcal-iso="${iso}">${toPersianDigits(day)}</button>`;
+          if (selectedIso && iso === selectedIso) classes.push('selected');
+          let titleAttr = '';
+          if (isFilterMode) {
+            const cnt = cardCountsByDate.get(iso) || 0;
+            if (cnt > 0) {
+              classes.push('has-cards');
+              monthCardDays += 1;
+              titleAttr = ` title="${toPersianDigits(cnt)} کارت"`;
+            } else {
+              classes.push('no-cards');
+            }
+          }
+          html += `<button type="button" class="${classes.join(' ')}" data-jcal-iso="${iso}"${titleAttr}>${toPersianDigits(day)}</button>`;
         }
 
         document.getElementById('jcalDaysGrid').innerHTML = html;
+
+        const hintEl = document.getElementById('jcalFilterHint');
+        const monthCountEl = document.getElementById('jcalMonthCount');
+        const clearFilterBtn = document.getElementById('jcalClearFilterBtn');
+        if (hintEl) hintEl.classList.toggle('visible', isFilterMode);
+        if (monthCountEl && isFilterMode) {
+          monthCountEl.textContent = monthCardDays > 0
+            ? `${toPersianDigits(monthCardDays)} روز فعال`
+            : 'بدون کارت در این ماه';
+        }
+        if (clearFilterBtn) {
+          clearFilterBtn.style.display = isFilterMode ? '' : 'none';
+        }
       }
 
-      function openJalaliCalendar() {
-        const currentIso = document.getElementById('cardDateInput').value || getTodayISO();
+      function openJalaliCalendar(mode = 'card', triggerEl = jalaliTriggerEl) {
+        if (jcal.open) closeJalaliCalendar();
+        jcal.mode = mode;
+        jcal.triggerEl = triggerEl || jalaliTriggerEl;
+
+        let currentIso = getTodayISO();
+        if (mode === 'filter') {
+          currentIso = filters.exactDate || getTodayISO();
+        } else {
+          currentIso = document.getElementById('cardDateInput').value || getTodayISO();
+        }
+
         const { jy, jm } = isoToJalali(currentIso);
         jcal.viewYear = jy;
         jcal.viewMonth = jm;
         jcal.open = true;
         renderJalaliCalendar();
         jalaliPopoverEl.classList.add('open');
-        jalaliTriggerEl.classList.add('open');
-        jalaliTriggerEl.setAttribute('aria-expanded', 'true');
+
+        if (mode === 'filter') {
+          exactDateFilterWrapEl.classList.add('open');
+          exactDateFilterTriggerEl.setAttribute('aria-expanded', 'true');
+        } else {
+          jalaliTriggerEl.classList.add('open');
+          jalaliTriggerEl.setAttribute('aria-expanded', 'true');
+        }
         positionJalaliCalendar();
       }
 
@@ -3611,6 +3844,8 @@
         jalaliPopoverEl.classList.remove('open');
         jalaliTriggerEl.classList.remove('open');
         jalaliTriggerEl.setAttribute('aria-expanded', 'false');
+        if (exactDateFilterWrapEl) exactDateFilterWrapEl.classList.remove('open');
+        if (exactDateFilterTriggerEl) exactDateFilterTriggerEl.setAttribute('aria-expanded', 'false');
       }
 
       function setCardDateISO(iso) {
@@ -3644,7 +3879,7 @@
             (mode === 'yesterday' && val === yesterday)
           );
         });
-        if (jcal.open) {
+        if (jcal.open && jcal.mode === 'card') {
           const { jy, jm } = isoToJalali(val);
           jcal.viewYear = jy;
           jcal.viewMonth = jm;
@@ -4132,9 +4367,16 @@
         renderAll();
       });
 
-      document.getElementById('exactDateSelect').addEventListener('change', e => {
-        filters.exactDate = e.target.value;
-        if (filters.exactDate) filters.dateRange = 'all';
+      exactDateFilterTriggerEl.addEventListener('click', e => {
+        e.stopPropagation();
+        if (jcal.open && jcal.mode === 'filter') closeJalaliCalendar();
+        else openJalaliCalendar('filter', exactDateFilterWrapEl);
+      });
+
+      document.getElementById('exactDateClearBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        filters.exactDate = '';
+        if (jcal.open && jcal.mode === 'filter') closeJalaliCalendar();
         renderAll();
       });
 
@@ -4287,8 +4529,8 @@
       // Jalali Calendar Trigger, Popover & Quick Date Chips
       jalaliTriggerEl.addEventListener('click', e => {
         e.stopPropagation();
-        if (jcal.open) closeJalaliCalendar();
-        else openJalaliCalendar();
+        if (jcal.open && jcal.mode === 'card') closeJalaliCalendar();
+        else openJalaliCalendar('card', jalaliTriggerEl);
       });
 
       document.getElementById('jcalPrevMonthBtn').addEventListener('click', () => {
@@ -4314,22 +4556,52 @@
       document.getElementById('jcalDaysGrid').addEventListener('click', e => {
         const btn = e.target.closest('[data-jcal-iso]');
         if (!btn) return;
-        setCardDateISO(btn.dataset.jcalIso);
-        closeJalaliCalendar();
+        const chosenIso = btn.dataset.jcalIso;
+        if (jcal.mode === 'filter') {
+          filters.exactDate = chosenIso;
+          filters.dateRange = 'all';
+          closeJalaliCalendar();
+          renderAll();
+        } else {
+          setCardDateISO(chosenIso);
+          closeJalaliCalendar();
+        }
       });
 
       document.getElementById('jcalGoTodayBtn').addEventListener('click', () => {
-        setCardDateISO(getTodayISO());
+        const todayIso = getTodayISO();
+        if (jcal.mode === 'filter') {
+          filters.exactDate = todayIso;
+          filters.dateRange = 'all';
+          closeJalaliCalendar();
+          renderAll();
+        } else {
+          setCardDateISO(todayIso);
+          closeJalaliCalendar();
+        }
+      });
+
+      document.getElementById('jcalClearFilterBtn').addEventListener('click', () => {
+        filters.exactDate = '';
         closeJalaliCalendar();
+        renderAll();
       });
 
       document.getElementById('jcalCloseBtn').addEventListener('click', closeJalaliCalendar);
 
       document.addEventListener('mousedown', e => {
         if (!jcal.open) return;
-        if (jalaliPopoverEl.contains(e.target) || jalaliTriggerEl.contains(e.target)) return;
+        if (
+          jalaliPopoverEl.contains(e.target) ||
+          jalaliTriggerEl.contains(e.target) ||
+          exactDateFilterWrapEl.contains(e.target)
+        ) return;
         closeJalaliCalendar();
       });
+
+      window.addEventListener('scroll', () => {
+        if (jcal.open && jcal.mode === 'filter') positionJalaliCalendar();
+      }, { passive: true });
 
       document.getElementById('cardModalBody').addEventListener('scroll', () => {
         if (jcal.open) positionJalaliCalendar();

@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'flashcards-pwa-v2';
-const RUNTIME_CACHE = 'flashcards-runtime-v2';
+const CACHE_VERSION = 'flashcards-pwa-v3';
+const RUNTIME_CACHE = 'flashcards-runtime-v3';
 
 const APP_SHELL_ASSETS = [
   './',
