@@ -1,11 +1,11 @@
 {
-  "id": "./index.html",
+  "id": "./",
   "name": "فلش‌کارت هوشمند",
   "short_name": "فلش‌کارت",
   "description": "مرور هوشمند فلش‌کارت با تفکیک تاریخ شمسی، ذخیره محلی و پشتیبانی آفلاین",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -38,7 +38,7 @@
       "name": "کارت جدید",
       "short_name": "کارت جدید",
       "description": "افزودن سریع یک فلش‌کارت جدید",
-      "url": "./index.html?action=new",
+      "url": "./?action=new",
       "icons": [
         {
           "src": "./icons/icon-192.png",
@@ -51,7 +51,7 @@
       "name": "شروع مرور",
       "short_name": "مرور",
       "description": "ورود مستقیم به حالت مرور هوشمند",
-      "url": "./index.html?action=study",
+      "url": "./?action=study",
       "icons": [
         {
           "src": "./icons/icon-192.png",
